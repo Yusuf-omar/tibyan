@@ -17,7 +17,7 @@
     await img.decode(); canvas.getContext('2d').drawImage(img, 0, 0)
   }
   const save = async (name, canvas, quality = .82) => {
-    const blob = await new Promise((ok) => canvas.toBlob(ok, name.endsWith('png') ? 'image/png' : 'image/webp', quality))
+    const blob = await new Promise((ok) => canvas.toBlob(ok, name.endsWith('png') ? 'image/png' : name.endsWith('jpg') ? 'image/jpeg' : 'image/webp', quality))
     await fetch('http://127.0.0.1:4199/' + name, { method: 'POST', body: await blob.arrayBuffer() })
     document.getElementById('log').textContent += `${name} ${Math.round(blob.size / 1024)} KB\n`
   }
@@ -63,7 +63,7 @@
     const lines = make(1160, 590); await stamp(lines, 1160, 590, (svg) => border(svg, 56)); o.drawImage(lines, 20, 20)
     await Promise.all(['40px "Amiri"', '700 40px "Aref Ruqaa"'].map((f) => document.fonts.load(f, 'تبيان')))
     o.textAlign = 'center'; o.direction = 'rtl'; o.fillStyle = '#33241a'; o.font = '700 150px "Noto Nastaliq Urdu"'; o.fillText('تبيان', 600, 318)
-    o.fillStyle = '#92301d'; o.font = '700 50px "Aref Ruqaa"'; o.fillText('اعرف القصة التي نزلت فيها الآية، من مصدرها', 600, 470); await save('opengraph-image.png', og)
+    o.fillStyle = '#92301d'; o.font = '700 50px "Aref Ruqaa"'; o.fillText('اعرف القصة التي نزلت فيها الآية، من مصدرها', 600, 470); await save('opengraph-image.jpg', og, .8)
     document.title = 'done'
   }
   run().catch((e) => { document.title = 'failed ' + e.message })
