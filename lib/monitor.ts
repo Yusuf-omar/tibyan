@@ -23,7 +23,7 @@ export const start = () => {
 
   const drain = () => {
     for (const p of window.problems?.splice(0) ?? []) {
-      if (p.what) { const own = scope.clone(); own.setExtras(p.detail ?? {}); own.captureMessage(p.what, 'error') }
+      if (p.what) scope.captureEvent({ message: p.what, level: 'error', extra: p.detail, fingerprint: [p.what] }) // no stack: the helper is not the fault
       else scope.captureException(p.error)
     }
   }
