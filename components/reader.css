@@ -1,5 +1,6 @@
 .reader{perspective:2600px;overflow:hidden}
-.reader.measuring .flow{visibility:hidden}
+/* a wide screen waits to know its pages; a phone can start reading at once */
+@media(min-width:900px){.reader.measuring .flow{visibility:hidden}}
 .reader .leaf{--in:clamp(40px,5vw,84px);--out:clamp(92px,8vw,140px)}
 /* the window onto the running text; the outer margin is left for notes */
 .view{position:absolute;inset:44px 0 48px;overflow:clip}
@@ -19,7 +20,7 @@
 .end{white-space:nowrap}
 .aya{position:relative;display:inline-grid;place-items:center;width:1.02em;height:1.02em;vertical-align:-.2em}
 .aya svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:#c9a56b;stroke:#7a5527;stroke-width:2.6}
-.aya b{position:relative;font:700 .42em/1 var(--amiri),serif;color:#2b1a0b}
+.aya b{position:relative;font:400 .46em/1 var(--amiri),serif;color:#2b1a0b}
 
 .note{position:absolute;width:86px;color:var(--red);font:400 23px/1.3 var(--title);transform:rotate(-8deg);text-align:center}
 .right .note{right:calc((var(--out) - 86px)/2 + 4px)}.left .note{left:calc((var(--out) - 86px)/2 + 4px)}
@@ -66,11 +67,14 @@
 .slip li button{width:100%;min-height:58px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #b0925d66;font-size:21px;text-align:start}
 .slip li span{color:var(--red)}
 .share{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:16px}
-.share button{min-height:46px;padding:0 22px;border:1px solid var(--gold);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #9b783b66;font:400 20px/1.4 var(--title);color:var(--red)}
-.share button:hover{background:#c39d6244}
+.share button,.share a{display:inline-flex;align-items:center;text-decoration:none;min-height:46px;padding:0 22px;border:1px solid var(--gold);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #9b783b66;font:400 20px/1.4 var(--title);color:var(--red)}
+.share button:hover,.share a:hover{background:#c39d6244}
 dialog{width:min(440px,calc(100vw - 24px));max-height:94vh;border:4px solid var(--leather);padding:16px;background:var(--paper);color:var(--ink)}
 dialog::backdrop{background:#3a2814aa}
-dialog canvas{display:block;max-width:100%;max-height:64vh;margin:0 auto}
+.picture{position:relative;display:grid;place-items:center;aspect-ratio:4/5;max-height:60svh;margin:0 auto}
+.picture img{display:block;width:100%;height:100%;object-fit:contain}
+.picture p{position:absolute;padding:0 20px;text-align:center}
+.tip{margin-top:10px;font-size:16px;line-height:1.6;text-align:center;color:var(--soft)}
 dialog .share{justify-content:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 

@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from 'next'
-import { Amiri, Amiri_Quran, Aref_Ruqaa, Noto_Nastaliq_Urdu } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 
-const quran = Amiri_Quran({ weight: '400', subsets: ['arabic'], variable: '--quran' })
-const amiri = Amiri({ weight: ['400', '700'], subsets: ['arabic'], variable: '--amiri' })
-const ruqaa = Aref_Ruqaa({ weight: ['400', '700'], subsets: ['arabic'], variable: '--ruqaa' })
-const nastaliq = Noto_Nastaliq_Urdu({ weight: '700', subsets: ['arabic'], variable: '--nastaliq' })
+// Cut down to the letters the site uses by scripts/fonts.py. Two are fetched first, the rest when needed.
+const quran = localFont({ src: './fonts/quran.woff2', variable: '--quran', display: 'block' })
+const amiri = localFont({ src: './fonts/amiri.woff2', variable: '--amiri', display: 'swap', preload: false })
+const ruqaa = localFont({ src: [{ path: './fonts/ruqaa.woff2', weight: '400' }, { path: './fonts/ruqaa-bold.woff2', weight: '700' }], variable: '--ruqaa', display: 'swap', preload: false })
+const nastaliq = localFont({ src: './fonts/name.woff2', variable: '--nastaliq', display: 'swap' })
 
 // The address people share. Change it here if the site moves to its own domain.
 const SITE = 'https://tibyan-mushaf.vercel.app'

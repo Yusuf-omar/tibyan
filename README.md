@@ -22,6 +22,8 @@ npm run data   # checks the texts and builds the site's data
 npm run dev    # http://localhost:3000
 ```
 
+After the stories change, make their share pictures again: `npm run data -- --no-cards && node scripts/cards.mjs`.
+
 `npm run build` writes the finished site to `out/`. It is plain files: no server, no database.
 
 ## How the text is protected

@@ -1,7 +1,7 @@
 // Checks the saved sources against each other and writes the site's data.
 // Any disagreement stops the build: nothing here is corrected by hand.
 import assert from 'node:assert/strict'
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { normal } from '../lib/search.ts'
 import { stories } from './stories.mjs'
 import { fromComplex, letters, marks, words } from './text.mjs'
@@ -113,4 +113,6 @@ await write('data/quran.json', { basmala, surahs: surahs.map((s) => ({ ...s, aya
 await write('data/stories.json', told)
 await write('public/data/search.json', index)
 await Promise.all(tafsir.map((rows, i) => write(`public/data/tafsir/${i + 1}.json`, rows)))
+const missing = process.argv.includes('--no-cards') ? [] : (await Promise.all([...new Set(told.map((t) => `${t.s}-${t.from}`))].map((k) => access(new URL(`public/cards/${k}.jpg`, root)).then(() => null, () => k)))).filter(Boolean)
+assert.equal(missing.length, 0, `these stories have no share picture, run node scripts/cards.mjs: ${missing.join(', ')}`)
 console.log(`ok: 114 surahs, 6236 ayat, ${told.length} narrations`)

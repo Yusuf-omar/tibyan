@@ -1,7 +1,7 @@
 .stage{overflow:clip;background:var(--leather)}
 .home-book .leaf{display:grid;--band:44px}
 /* a gilded border, like the opening pages of a manuscript */
-.frame{display:grid;min-height:0;margin:clamp(14px,3cqh,30px) clamp(26px,3.4cqw,40px);border:var(--band) solid transparent;border-image:url(/art/frame.webp) 96 / var(--band) round}
+.frame{display:grid;min-height:0;margin:clamp(14px,3cqh,30px) clamp(26px,3.4cqw,40px);border:var(--band) solid transparent;border-image:url(/art/frame.webp) 64 / var(--band) round}
 .inner{display:flex;flex-direction:column;justify-content:center;min-height:0;width:min(100% - 24px,560px);margin-inline:auto;text-align:center}
 .home-book h1{line-height:1}
 .home-book h1 .name{font-size:clamp(70px,min(20cqw,16.5cqh),165px)}
