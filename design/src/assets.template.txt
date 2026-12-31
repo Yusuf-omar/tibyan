@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar"><head><meta charset="utf-8"><title>رسم الخامات</title>{{FONTS}}
+<style>{{THEME}} svg.tmp{position:absolute;visibility:hidden}</style></head><body>{{DEFS}}<pre id="log"></pre>
+<script>
+// Draws the site's textures once and posts them to the small local receiver (design/save-assets.mjs).
+{
+{{MANUSCRIPT}}
+  const make = (W, H) => Object.assign(document.createElement('canvas'), { width: W, height: H })
+  // An ornament is live SVG; turn it into pixels at twice its size.
+  const stamp = async (canvas, W, H, draw, vineColour) => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    svg.id = 'orn'; svg.classList.add('tmp'); svg.style.width = W + 'px'; svg.style.height = H + 'px'
+    document.body.append(svg); draw(svg)
+    const inner = svg.innerHTML.replace(/var\(--vine,(#\w+)\)/g, vineColour ?? '$1'); svg.remove()
+    const img = new Image()
+    img.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}" viewBox="0 0 ${W} ${H}"><defs>${document.getElementById('hand').outerHTML}</defs>${inner}</svg>`)
+    await img.decode(); canvas.getContext('2d').drawImage(img, 0, 0)
+  }
+  const save = async (name, canvas, quality = .82) => {
+    const blob = await new Promise((ok) => canvas.toBlob(ok, name.endsWith('png') ? 'image/png' : 'image/webp', quality))
+    await fetch('http://127.0.0.1:4199/' + name, { method: 'POST', body: await blob.arrayBuffer() })
+    document.getElementById('log').textContent += `${name} ${Math.round(blob.size / 1024)} KB\n`
+  }
+  const sheet = (seed, W, H, tone) => { const c = make(W, H); c.dataset.paper = seed; paper(c, W, H); return c }
+  const panel = async (W, H) => {
+    const g = make(1, 1); gilding(g, W, H)
+    const c = make(W * 2, H * 2); c.getContext('2d').drawImage(g, 0, 0, W * 2, H * 2); await stamp(c, W, H, tawriq); return c
+  }
+  const leather = (W, H) => {
+    const c = make(W, H)
+    surface(c, (x, y, W, H) => {
+      const v = (cloud(x / 150, y / 150, 81) - .5) * 52 + clamp(1 - Math.min(x, W - x, y, H - y) / 30) * 22
+      return [168 + v, 127 + v * .92, 78 + v * .75, 255]
+    }, (x, y) => (noise(x / 4, y / 4, 80, 64) - .5) * .16 + (noise(x / 2, y / 2, 82, 128) - .5) * .16, W, H)
+    return c
+  }
+  const tooling = (svg) => {
+    const W = svg.clientWidth, H = svg.clientHeight, cx = W / 2, cy = H / 2, a = Math.min(W * .3, H * .46), b = Math.min(H * .28, W * .55)
+    const almond = (k) => {
+      const x = a * k, y = b * k, side = (h, v) => `${cx + h * x * .3} ${cy + v * y * .74} ${cx + h * x} ${cy + v * y * .5}`
+      const back = (h, v) => `${cx + h * x} ${cy + v * y * .5} ${cx + h * x * .3} ${cy + v * y * .74}`
+      return `M${cx} ${cy - y}C${side(1, -1)} ${cx + x} ${cy}C${back(1, 1)} ${cx} ${cy + y}C${side(-1, 1)} ${cx - x} ${cy}C${back(-1, -1)} ${cx} ${cy - y}Z`
+    }
+    const bud = (y, up) => `<path d="M${cx} ${y}c-11 ${-11 * up} -9 ${-25 * up} 0 ${-40 * up}c9 ${15 * up} 11 ${29 * up} 0 ${40 * up}Z"/>`
+    border(svg, Math.min(64, W * .15))
+    svg.innerHTML += `<g filter="url(#hand)" fill="none" stroke="#ecd2a0"><path d="${almond(1)}" fill="#7d5629" fill-opacity=".32" stroke-width="2.2"/><path d="${almond(.94)}" stroke-width="1"/><g fill="#ecd2a0" stroke="none">${bud(cy - b - 6, 1)}${bud(cy + b + 6, -1)}</g></g>`
+  }
+  const cover = async (W, H) => { const c = make(W * 1.5, H * 1.5); c.getContext('2d').drawImage(leather(W, H), 0, 0, c.width, c.height); await stamp(c, W, H, tooling, '#ecd2a0'); return c }
+  const run = async () => {
+    await save('paper-1.webp', sheet(7, 1100, 1000)); await save('paper-2.webp', sheet(19, 1100, 1000)); await save('paper-3.webp', sheet(23, 900, 1000)); await save('paper-tall.webp', sheet(7, 500, 1000))
+    await save('plate-wide.webp', await panel(660, 130), .9); await save('plate.webp', await panel(310, 100), .9)
+    // Only the border of this one is used, cut into corners and sides by CSS.
+    const B = 48, S = 48 * 17, g = make(1, 1); gilding(g, S, S, B)
+    const f = make(S * 2, S * 2); f.getContext('2d').drawImage(g, 0, 0, S * 2, S * 2); await stamp(f, S, S, (svg) => border(svg, B)); await save('frame.webp', f, .88)
+    await save('cover-wide.webp', await cover(950, 870)); await save('cover-tall.webp', await cover(400, 850))
+    await document.fonts.load('700 100px "Noto Nastaliq Urdu"', 'تبيان')
+    const icon = make(256, 256), g2 = icon.getContext('2d')
+    g2.beginPath(); g2.roundRect(0, 0, 256, 256, 56); g2.clip(); g2.drawImage(leather(256, 256), 0, 0)
+    g2.fillStyle = '#f8e8c4'; g2.textAlign = 'center'; g2.direction = 'rtl'; g2.font = '700 92px "Noto Nastaliq Urdu"'; g2.fillText('تبيان', 128, 158); await save('icon.png', icon)
+    document.title = 'done'
+  }
+  run().catch((e) => { document.title = 'failed ' + e.message })
+}
+</script></body></html>

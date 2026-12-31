@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوجو تبيان</title>
+{{FONTS}}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rakkas&display=swap">
+<style>
+{{THEME}}
+main{display:grid;grid-template-columns:1fr 1fr}
+section{position:relative;display:grid;place-items:center;min-height:300px;padding:20px 16px 48px;border:1px solid #b0925d66;overflow:hidden}
+section p{position:absolute;bottom:8px;margin:0;font-size:17px;color:var(--soft)}
+.main{grid-column:1/-1;min-height:min(60svh,520px)}
+.logo{display:grid;justify-items:center;font-size:var(--s,96px)}
+.logo svg{width:2.1em;margin-top:.02em;overflow:visible;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round}
+.main .logo{--s:clamp(96px,15vw,200px);translate:0 -8%}
+.dark{background:var(--leather)}.dark .name{color:#f8e8c4}.dark svg{stroke:#7d1f10}.dark p{color:#33210f}
+.icons{display:flex;align-items:end;gap:26px}
+.icon{display:grid;place-items:center;width:var(--s);height:var(--s);border-radius:22%;background:var(--paper);box-shadow:0 0 0 1px #9b783b;overflow:hidden}
+.icon .name{font-size:calc(var(--s)*.31);translate:0 -.3em}
+.icon.dark{background:var(--leather)}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <section class="main"><div class="logo">{{NAME}}<svg viewBox="0 0 124 26"><path d="{{CURL}}"/></svg></div><p>الاختيار الأساسي: نستعليق، مع جرّة قلم حمراء</p></section>
+  <section class="dark"><div class="logo">{{NAME}}<svg viewBox="0 0 124 26"><path d="{{CURL}}"/></svg></div><p>على الجلد</p></section>
+  <section><div class="icons">
+    <span class="icon" style="--s:140px">{{NAME}}</span><span class="icon dark" style="--s:84px">{{NAME}}</span><span class="icon" style="--s:52px">{{NAME}}</span>
+  </div><p>الأيقونة</p></section>
+  <section><span class="name" style="font:400 120px/1.6 Rakkas">تبيـــان</span><p>بديل ١: مدّة طويلة زي بسملة المخطوطات</p></section>
+  <section><span class="name" style="font:700 130px/1.6 'Aref Ruqaa'">تبيان</span><p>بديل ٢: نفس خط العناوين</p></section>
+</main></body>
+</html>

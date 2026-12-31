@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تبيان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Noto+Nastaliq+Urdu:wght@700&display=swap">
+<style>
+/* Colours are measured from the Qur'an leaf the owner chose as reference:
+   paper #dfc499, stained margin #b0925d, illumination #bf985f, its frame #9b783b.
+   One light look for everyone: the owner rejected a dark version. */
+:root{
+  color-scheme:light;
+  --paper:#e2c99f;
+  --stain:#b0925d;
+  --ink:#33241a;
+  --soft:#654a2a;
+  --red:#92301d;
+  --gold:#9b783b;
+  --leather:#a47c47;
+  --edge:#d9bd8b;
+}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:20px/1.9 Amiri,"Traditional Arabic",serif;overflow-x:clip}
+a{color:var(--red);text-underline-offset:6px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+[hidden]{display:none!important}
+
+/* The name, in nastaliq. The font leaves tall room around the word, so lines are set tight. */
+.name{display:inline-block;font:700 1em/1.9 "Noto Nastaliq Urdu",serif;color:var(--ink);white-space:nowrap}
+
+/* An open book that is the whole screen: right leaf, left leaf, fold in the middle. */
+.book{display:grid;grid-template-columns:1fr 1fr;height:max(100svh,600px);background:var(--leather);padding:7px 0}
+.leaf{position:relative;isolation:isolate;overflow:hidden;background:var(--paper);container-type:size;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px clamp(24px,4.5vw,96px)}
+.leaf>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+/* outer side: the stacked edges of the other leaves; inner side: the fold */
+.leaf::before,.leaf::after{content:"";position:absolute;inset-block:0;pointer-events:none}
+.leaf::before{width:14px;background:repeating-linear-gradient(90deg,var(--edge) 0 1px,#a5824d 1px 2px,var(--edge) 2px 4px)}
+.leaf::after{width:clamp(40px,6vw,120px)}
+.right::before{right:0}.left::before{left:0}
+.right::after{left:0;background:linear-gradient(90deg,#6b48246b,#6b48241f 35%,transparent)}
+.left::after{right:0;background:linear-gradient(270deg,#6b48246b,#6b48241f 35%,transparent)}
+@media(max-width:899px){
+  .book{display:block;height:auto;padding:0}
+  .leaf{container-type:inline-size;min-height:100svh;padding:28px 24px}
+  .leaf::after{display:none}
+  .leaf::before{width:8px;right:auto;left:0}
+}
+
+.stage{overflow:clip;background:var(--leather)}
+/* Both pages carry a gilded border, like the opening pages of a manuscript. */
+.leaf{--band:clamp(34px,6cqh,56px)}
+.gilt,.gilt>*{position:absolute;inset:0;width:100%;height:100%}
+.gilt{inset:clamp(14px,3cqh,30px) clamp(26px,3.4cqw,40px);width:auto;height:auto;z-index:-1}
+.inner{align-self:center;width:min(100% - 2*(var(--band) + clamp(4px,3.4cqw,40px)),620px)}
+h1{margin:0;line-height:1}
+h1 .name{font-size:clamp(76px,min(22cqw,20cqh),170px)}
+.flourish{display:block;margin:clamp(12px,2.6cqh,24px) auto 16px;width:clamp(150px,30cqw,230px);overflow:visible;fill:none;stroke:var(--red);stroke-width:1.9;stroke-linecap:round}
+.lead{margin:0 auto 26px;max-width:19em;text-wrap:balance;font-size:clamp(20px,min(3.4cqw,3.5cqh),28px);line-height:1.8}
+.plate{position:relative;display:grid;place-items:center;width:clamp(210px,34cqw,300px);height:clamp(62px,10cqh,84px);margin:0 auto;font:700 clamp(24px,4cqh,33px)/1 "Aref Ruqaa",Amiri,serif;color:#33210f;text-decoration:none}
+.plate canvas,.plate svg{position:absolute;inset:0;width:100%;height:100%}
+.plate span{position:relative}
+a.plate:hover span{color:#7c2615}
+
+h2{margin:0 auto 6px}
+.verse{margin:0;font:clamp(27px,min(6.6cqw,6.6cqh),54px)/2.05 "Amiri Quran",Amiri,serif}
+.where{margin:0 0 10px;color:var(--soft);font-size:clamp(17px,2.4cqh,20px);line-height:1.6}
+.excerpt{margin:0 auto;font-size:clamp(20px,min(3.3cqw,3.3cqh),27px);line-height:1.85}
+.source{margin:6px 0 14px;font-size:clamp(17px,2.3cqh,19px);line-height:1.6;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px}
+.acts>*{min-height:46px;display:inline-flex;align-items:center;padding:0 24px;border:1px solid var(--gold);box-shadow:inset 0 0 0 3px #e2c99f,inset 0 0 0 4px #9b783b66;font:400 clamp(20px,3cqh,24px)/1.4 "Aref Ruqaa",Amiri,serif;color:var(--red);text-decoration:none}
+.acts>*:hover{background:#c39d6244}
+
+/* Things that turn on the spine: the board, two blank leaves, then the leaf with the text.
+   While closed they lie over the left leaf; --z keeps them stacked in both positions. */
+.flip,.left{grid-row:1}
+.flip{grid-column:1;position:relative;display:grid;transform-origin:left center;transform-style:preserve-3d;transform:translateZ(calc(var(--z)*-1px))}
+.left{grid-column:2}
+.board{--z:5;--wait:.7s}.fly1{--z:4;--wait:1s}.fly2{--z:3;--wait:1.25s}.text{--z:2;--wait:1.5s}
+.face,.back{position:absolute;inset:0;backface-visibility:hidden}
+.flip .right{backface-visibility:hidden}
+.face{background:linear-gradient(90deg,#8d6c3f66,transparent 22%),var(--paper)}
+.back{transform:rotateY(180deg);background:linear-gradient(270deg,#8d6c3f66,transparent 22%),#dcc397}
+.cover{background:var(--leather)}
+.cover canvas,.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover .name{position:absolute;inset:0;display:grid;place-content:center;font-size:min(8vw,17svh);color:#f8e8c4}
+.shade{position:absolute;inset:0;background:linear-gradient(270deg,#3a241099,#3a241033);opacity:0;pointer-events:none}
+
+.opening{height:100svh;overflow:hidden}
+.opening .stage{perspective:2600px}
+.opening .book{transform-style:preserve-3d;transform-origin:25% 50%;background:none;animation:camera 3.6s .7s cubic-bezier(.45,.02,.2,1) both}
+@keyframes camera{from{translate:25%;scale:var(--zoom,2)}}
+.opening .flip{animation:turn 3s var(--wait) cubic-bezier(.45,.05,.25,1) both}
+@keyframes turn{from{transform:rotateY(-180deg) translateZ(calc(var(--z)*-1px))}}
+.opening .shade{animation:light 3s 1.2s ease-out both}
+@keyframes light{from{opacity:1}}
+.ink{animation:ink 1.2s 4.3s ease-out both}
+.flourish path{stroke-dasharray:1;animation:write 1s 5.1s ease-out both}
+@keyframes ink{from{clip-path:inset(-20% 0 -20% 100%)}to{clip-path:inset(-20% -5% -20% -5%)}}
+@keyframes write{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+body:not(.opening) .flip{transform:none;transform-style:flat}
+body:not(.opening) :is(.board,.fly1,.fly2,.text>.back){display:none}
+.skip .ink,.skip .flourish path{animation:none}
+
+dialog{width:min(440px,calc(100vw - 24px));max-height:94vh;border:4px solid var(--leather);padding:16px;background:var(--paper);color:var(--ink);text-align:center}
+dialog::backdrop{background:#3a2814aa}
+#card{display:block;width:auto;max-width:100%;max-height:64vh;margin:0 auto 10px}
+
+@media(max-width:899px){
+  .leaf{padding:0;--band:38px}
+  .leaf::before{display:none}
+  .gilt{inset:12px}
+  .inner{width:calc(100% - 128px)}
+  .leaf.right{min-height:min(100svh,760px)}
+  .leaf.left{min-height:0;padding-block:84px}
+  h1 .name{font-size:clamp(76px,25cqw,150px)}
+  /* one upright page: the board and leaves swing off it to the right */
+  .opening .stage{perspective:none}
+  .opening .book{animation:none;transform-style:flat}
+  .opening .text{animation:none;transform:none;transform-style:flat}
+  .opening .text>.back{display:none}
+  .board,.fly1,.fly2{position:absolute;inset:0;z-index:var(--z);height:100svh;transform-origin:right center;transform-style:flat}
+  .opening :is(.board,.fly1,.fly2){animation:swing 2.6s var(--wait) cubic-bezier(.5,.05,.4,1) both}
+  .face{display:none}.back{transform:none;backface-visibility:visible}
+  .cover .name{font-size:21vw}
+  @keyframes swing{from{transform:perspective(1500px)}to{transform:perspective(1500px) rotateY(100deg);visibility:hidden}}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- a slightly unsteady hand; used on ornament only, never on the text -->
+  <filter id="hand" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <radialGradient id="gold"><stop stop-color="#d6b67d"/><stop offset=".75" stop-color="#c39d62"/><stop offset="1" stop-color="#a88448"/></radialGradient>
+  <g id="disc" filter="url(#hand)"><path d="M0-46C15-50 26-40 23-31 34-36 47-26 44-11 54-2 50 16 38 20 40 34 26 45 13 39 6 50-10 49-16 39-30 43-42 31-38 18-50 11-51-6-41-13-43-28-29-38-20-32-19-43-10-48 0-46Z" fill="url(#gold)" stroke="#7a5527" stroke-width="2.6"/></g>
+</defs></svg>
+
+<div class="stage"><main class="book" id="book">
+  <div class="flip board" aria-hidden="true"><div class="face"></div><div class="back cover">
+    <canvas id="leather"></canvas><svg id="tooling"></svg><span class="name">تبيان</span>
+  </div></div>
+  <div class="flip fly1" aria-hidden="true"><div class="face"></div><div class="back"></div></div>
+  <div class="flip fly2" aria-hidden="true"><div class="face"></div><div class="back"></div></div>
+
+  <div class="flip text" id="turn">
+    <section class="leaf right">
+      <canvas data-paper="7" aria-hidden="true"></canvas>
+      <div class="gilt" aria-hidden="true"><canvas></canvas><svg></svg></div>
+      <div class="inner">
+        <h1><span class="name">تبيان</span></h1>
+        <svg class="flourish" viewBox="0 0 124 26" aria-hidden="true"><path pathLength="1" d="M116 7C92 1 60 13 34 8 18 5 6 10 10 16c4 6 16 1 12-5"/></svg>
+        <p class="lead">اقرأ القرآن الكريم، واعرف القصة التي نزلت فيها الآية من مصادرها.</p>
+        <a class="plate" href="nur.html"><canvas aria-hidden="true"></canvas><svg id="plate-enter" aria-hidden="true"></svg><span>افتح المصحف</span></a>
+      </div>
+    </section>
+    <div class="back"></div>
+  </div>
+
+  <section class="leaf left" aria-labelledby="week">
+    <canvas data-paper="19" aria-hidden="true"></canvas>
+    <div class="gilt" aria-hidden="true"><canvas></canvas><svg></svg></div>
+    <div class="inner">
+      <h2 class="plate" id="week"><canvas aria-hidden="true"></canvas><svg id="plate-week" aria-hidden="true"></svg><span class="ink">قصة الأسبوع</span></h2>
+      <p class="verse" id="verse">تَبَّتْ يَدَآ أَبِى لَهَبࣲ وَتَبَّ</p>
+      <p class="where">سورة المسد، الآية ١</p>
+      <p class="excerpt" id="excerpt">صَعِدَ النَّبِيُّ صلى الله عليه وسلم الصَّفَا ذَاتَ يَوْمٍ فَقَالَ «يَا صَبَاحَاهْ» فَاجْتَمَعَتْ إِلَيْهِ قُرَيْشٌ...</p>
+      <p class="source" id="source">صحيح البخاري، حديث ٤٨٠١</p>
+      <div class="acts"><a href="masad.html#qissa">أكمل القصة</a><button id="share">شاركها</button></div>
+    </div>
+    <div class="shade"></div>
+  </section>
+</main></div>
+
+<dialog id="sheet" aria-label="بطاقة المشاركة">
+  <canvas id="card" width="1080" height="1350" role="img" aria-label="بطاقة قصة الأسبوع"></canvas>
+  <div class="acts"><button id="send">إرسال</button><button id="save">حفظ الصورة</button><button id="shut">إغلاق</button></div>
+</dialog>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id)
+// Smooth random field: the same place always gets the same value, so the paper never flickers.
+const hash = (x, y, s) => { const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return n - Math.floor(n) }
+const noise = (x, y, s, period = 1e9) => {                                        // period: repeat every so many cells
+  const i = Math.floor(x), j = Math.floor(y), f = (t) => t * t * (3 - 2 * t), u = f(x - i), v = f(y - j)
+  const h = (a, b) => hash(a % period, b % period, s)
+  const top = h(i, j) * (1 - u) + h(i + 1, j) * u
+  return top * (1 - v) + (h(i, j + 1) * (1 - u) + h(i + 1, j + 1) * u) * v
+}
+const cloud = (x, y, s) => noise(x, y, s) * .55 + noise(x * 2.1, y * 2.1, s + 1) * .28 + noise(x * 4.3, y * 4.3, s + 2) * .17
+const clamp = (v) => Math.max(0, Math.min(1, v))
+
+const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+const rgb = (name) => {
+  const el = document.createElement('i'); el.style.color = `var(${name})`; document.body.append(el)
+  probe.fillStyle = getComputedStyle(el).color; el.remove(); probe.fillRect(0, 0, 1, 1)
+  return [...probe.getImageData(0, 0, 1, 1).data]
+}
+const paint = (canvas, scale, pixel, W = canvas.offsetWidth, H = canvas.offsetHeight) => {
+  if (!W || !H) return
+  const w = canvas.width = Math.ceil(W / scale), h = canvas.height = Math.ceil(H / scale)
+  const g = canvas.getContext('2d'), img = g.createImageData(w, h)
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) img.data.set(pixel(x * scale, y * scale, W, H), (y * w + x) * 4)
+  g.putImageData(img, 0, 0)
+}
+// Large, soft stains are drawn small and enlarged; fine grain is one tile laid over them.
+const surface = (canvas, stains, grain, W = canvas.offsetWidth, H = canvas.offsetHeight) => {
+  if (!W || !H) return
+  const small = document.createElement('canvas'), tile = document.createElement('canvas')
+  paint(small, 5, stains, W, H)
+  paint(tile, 1, (x, y) => { const v = grain(x, y); return v < 0 ? [70, 45, 15, -v * 255] : [255, 240, 205, v * 255] }, 256, 256)
+  canvas.width = W; canvas.height = H
+  const g = canvas.getContext('2d')
+  g.imageSmoothingQuality = 'high'
+  g.drawImage(small, 0, 0, W, H)
+  g.fillStyle = g.createPattern(tile, 'repeat'); g.fillRect(0, 0, W, H)
+}
+
+const fibres = (x, y) => (hash(Math.floor(((x + hash(0, y, 7) * 256) % 256) / 32), y, 8) - .5) * .07 + (hash(x, y, 9) - .5) * .06
+const paper = (canvas, W, H) => {
+  const s = +canvas.dataset.paper, a = rgb('--paper'), b = rgb('--stain')
+  surface(canvas, (x, y, W, H) => {
+    const edge = Math.min(x, W - x, y, H - y) + (cloud(x / 34, y / 34, s) - .5) * 46
+    const damp = cloud(x / 210, y / 210, s + 9)                                  // old water stain
+    const rim = clamp((damp - .56) * 9) * .13 + clamp((damp - .6) * 3) * .12
+    const k = clamp(.06 + clamp(1 - edge / 46) ** 2 * .4 + (cloud(x / 95, y / 95, s + 5) - .4) * .34 + rim)
+    return [0, 1, 2].map((c) => a[c] + (b[c] - a[c]) * k).concat(255)
+  }, fibres, W, H)
+}
+
+// Gold leaf: uneven tone, rubbed away near the edges so the paper shows through.
+// band: gild only a border this wide, for the frame of a whole page.
+const gilding = (canvas, W, H, band = Infinity) => paint(canvas, band < Infinity ? 2 : 1.5, (x, y, W, H) => {
+  const t = clamp(cloud(x / 40, y / 22, 60) * 1.5 - .3 + (hash(x, y, 61) - .5) * .12)
+  const edge = Math.min(x, W - x, y, H - y)
+  const worn = clamp((cloud(x / 13, y / 13, 62) - .67) * 7) * .55
+  const alpha = clamp((edge - 1 + (cloud(x / 9, y / 9, 63) - .5) * 5) / 2) * (1 - worn) * clamp((band - edge + (cloud(x / 9, y / 9, 64) - .5) * 5) / 2)
+  return [176 + 32 * t, 134 + 38 * t, 76 + 36 * t, 255 * alpha]
+}, W, H)
+
+// Vegetal scroll: one stem waves along the band and curls into each loop, putting out leaves.
+const vine = (W, H) => {
+  const R = H * .33, count = Math.max(2, Math.round(W / (2 * R))), step = W / count
+  let stem = '', leaves = ''
+  for (let i = 0; i < count; i++) {
+    const cx = step * (i + .5), cy = H / 2, up = i % 2 ? -1 : 1, pts = []
+    const p = (a, r) => [cx + Math.cos(a) * r * (step / 2 / R), cy + Math.sin(a) * r * up]
+    for (let a = Math.PI; a <= 4.5 * Math.PI; a += .16) {
+      const r = a < 2 * Math.PI ? R : R * (1 - .82 * (a - 2 * Math.PI) / (2.5 * Math.PI))
+      pts.push(p(a, r))
+      const n = pts.length
+      if (n % 5 === 0) {
+        const [x, y] = p(a, r), side = n % 10 ? 1 : -1
+        const turn = (Math.atan2(y - pts[n - 2][1], x - pts[n - 2][0]) * 180) / Math.PI + side * 48
+        const L = R * (a < 2 * Math.PI ? .42 : .3)
+        leaves += `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed()})" d="M0 0C${L * .3} ${-L * .42} ${L * .8} ${-L * .3} ${L} 0C${L * .7} ${L * .1} ${L * .35} ${L * .26} 0 0"/>`
+      }
+    }
+    stem += 'M' + pts.map((q) => q.map((v) => v.toFixed(1)).join(' ')).join('L')
+    const [fx, fy] = pts.at(-1)
+    for (let k = 0; k < 5; k++) leaves += `<circle cx="${fx + Math.cos(k * 1.257) * R * .13}" cy="${fy + Math.sin(k * 1.257) * R * .13}" r="${R * .09}"/>`
+  }
+  return `<path d="${stem}" fill="none" stroke="var(--vine,#7a5527)" stroke-width="1.5"/><g fill="var(--vine,#85602f)">${leaves}</g>`
+}
+const box = (d, W, H, w) => `<rect x="${d}" y="${d}" width="${W - 2 * d}" height="${H - 2 * d}" fill="none" stroke="var(--vine,#6f4a22)" stroke-width="${w}"/>`
+
+// A single panel: the scroll fades towards the middle, where the title goes.
+const tawriq = (svg) => {
+  const id = svg.id, W = svg.clientWidth, H = svg.clientHeight
+  svg.innerHTML = `<defs><radialGradient id="${id}-clear" gradientUnits="userSpaceOnUse" cx="${W / 2}" cy="${H / 2}" r="${W * .4}" gradientTransform="translate(0 ${H * .05}) scale(1 .9)"><stop offset=".35" stop-color="#000"/><stop offset=".8" stop-color="#fff"/></radialGradient><mask id="${id}-m"><rect width="100%" height="100%" fill="url(#${id}-clear)"/></mask></defs>
+    <g filter="url(#hand)"><g mask="url(#${id}-m)" opacity=".8">${vine(W, H)}</g>${box(3, W, H, 1.6)}${box(7, W, H, .8)}</g>`
+}
+// A border around a whole page, as on the opening pages of a manuscript.
+const border = (svg, band) => {
+  const W = svg.clientWidth, H = svg.clientHeight, long = W - 2 * band, tall = H - 2 * band
+  svg.innerHTML = `<g filter="url(#hand)"><g opacity=".8">
+    <g transform="translate(${band} 0)">${vine(long, band)}</g><g transform="translate(${band} ${H}) scale(1 -1)">${vine(long, band)}</g>
+    <g transform="translate(${band} ${band}) rotate(90)">${vine(tall, band)}</g><g transform="translate(${W - band} ${band}) scale(-1 1) rotate(90)">${vine(tall, band)}</g></g>
+    ${box(2, W, H, 2)}${box(6, W, H, .8)}${box(band - 5, W, H, .8)}${box(band - 1, W, H, 1.8)}</g>`
+}
+
+  const leather = () => surface($('leather'), (x, y, W, H) => {
+    const v = (cloud(x / 150, y / 150, 81) - .5) * 52 + clamp(1 - Math.min(x, W - x, y, H - y) / 30) * 22
+    return [168 + v, 127 + v * .92, 78 + v * .75, 255]
+  }, (x, y) => (noise(x / 4, y / 4, 80, 64) - .5) * .16 + (noise(x / 2, y / 2, 82, 128) - .5) * .16)
+  const tooling = () => {
+    const svg = $('tooling'), W = svg.clientWidth, H = svg.clientHeight, cx = W / 2, cy = H / 2, a = Math.min(W * .3, H * .46), b = Math.min(H * .28, W * .55)
+    const almond = (k) => {
+      const x = a * k, y = b * k, side = (h, v) => `${cx + h * x * .3} ${cy + v * y * .74} ${cx + h * x} ${cy + v * y * .5}`
+      const back = (h, v) => `${cx + h * x} ${cy + v * y * .5} ${cx + h * x * .3} ${cy + v * y * .74}`
+      return `M${cx} ${cy - y}C${side(1, -1)} ${cx + x} ${cy}C${back(1, 1)} ${cx} ${cy + y}C${side(-1, 1)} ${cx - x} ${cy}C${back(-1, -1)} ${cx} ${cy - y}Z`
+    }
+    const bud = (y, up) => `<path d="M${cx} ${y}c-11 ${-11 * up} -9 ${-25 * up} 0 ${-40 * up}c9 ${15 * up} 11 ${29 * up} 0 ${40 * up}Z"/>`
+    svg.style.setProperty('--vine', '#ecd2a0')
+    border(svg, Math.min(64, W * .15))
+    svg.innerHTML += `<g filter="url(#hand)" fill="none" stroke="#ecd2a0"><path d="${almond(1)}" fill="#7d5629" fill-opacity=".32" stroke-width="2.2"/><path d="${almond(.94)}" stroke-width="1"/><g fill="#ecd2a0" stroke="none">${bud(cy - b - 6, 1)}${bud(cy + b + 6, -1)}</g></g>`
+  }
+
+  const body = document.body.classList, still = matchMedia('(prefers-reduced-motion:reduce)').matches
+  if (!still) {
+    body.add('opening')
+    // Closed, one upright cover fills the screen from side to side and top to bottom.
+    $('book').style.setProperty('--zoom', innerWidth / ($('book').clientWidth / 2) * 1.02)
+  }
+  const redraw = () => {
+    document.querySelectorAll('[data-paper]').forEach((c) => paper(c))
+    for (const p of document.querySelectorAll('.plate')) { gilding(p.querySelector('canvas')); tawriq(p.querySelector('svg')) }
+    for (const g of document.querySelectorAll('.gilt')) {
+      const [c, v] = g.children, band = innerWidth > 899 ? Math.max(34, Math.min(56, g.parentElement.clientHeight * .06)) : 38 // same as --band
+      gilding(c, c.offsetWidth, c.offsetHeight, band); border(v, band)
+    }
+    if (body.contains('opening')) { leather(); tooling() }
+  }
+  let timer, width = innerWidth
+  addEventListener('resize', () => { if (innerWidth === width) return; width = innerWidth; clearTimeout(timer); timer = setTimeout(redraw, 120) })
+  redraw()
+  document.fonts.ready.then(redraw) // the text sets the height of the frames
+
+  // Once open, drop the 3D so the text is crisp. A tap, key or scroll skips the wait.
+  const opened = () => body.remove('opening')
+  document.addEventListener('animationend', (e) => { if (e.animationName === 'camera' || (e.animationName === 'swing' && e.target.matches('.fly2'))) setTimeout(opened, 300) })
+  const skip = () => { if (body.contains('opening')) { body.add('skip'); opened() } }
+  for (const act of ['pointerdown', 'wheel', 'keydown']) addEventListener(act, skip, { passive: true })
+  // If the browser drops the animation event, the book must still end up open.
+  setTimeout(opened, 8000)
+
+  const draw = async () => {
+    await document.fonts.ready
+    const c = $('card'), g = c.getContext('2d'), W = c.width
+    const leaf = document.createElement('canvas'); leaf.dataset.paper = 7; paper(leaf, W, c.height)
+    g.drawImage(leaf, 0, 0)
+    const band = document.createElement('canvas'); gilding(band, 420, 75); g.drawImage(band, 120, 110, 840, 150)
+    g.strokeStyle = '#7a5527'; g.lineWidth = 3; g.strokeRect(126, 116, 828, 138)
+    g.direction = 'rtl'; g.textAlign = 'center'
+    const text = (words, y, font, color, line) => {
+      g.font = font; g.fillStyle = color
+      let row = ''
+      for (const w of words.split(/\s+/)) {
+        if (row && g.measureText(row + ' ' + w).width > 860) { g.fillText(row, W / 2, y); y += line; row = w } else row = row ? row + ' ' + w : w
+      }
+      g.fillText(row, W / 2, y)
+      return y
+    }
+    const ink = '#33241a', red = '#92301d', soft = '#654a2a'
+    text('سورة المسد', 208, '700 72px "Aref Ruqaa"', '#33210f', 80)
+    let y = text($('verse').textContent, 430, '82px "Amiri Quran"', ink, 160)
+    y = text('قصة نزولها', y + 160, '700 58px "Aref Ruqaa"', red, 60)
+    y = text($('excerpt').textContent, y + 105, '52px Amiri', ink, 94)
+    text($('source').textContent, y + 100, '36px Amiri', soft, 50)
+    text('تبيان', 1235, '700 62px "Noto Nastaliq Urdu"', ink, 90)
+  }
+  const file = async () => new File([await new Promise((ok) => $('card').toBlob(ok, 'image/png'))], 'tibyan.png', { type: 'image/png' })
+  $('share').onclick = async () => {
+    await draw()
+    $('send').hidden = !navigator.canShare?.({ files: [await file()] })
+    $('sheet').showModal()
+  }
+  $('send').onclick = async () => {
+    try { await navigator.share({ files: [await file()] }) } catch (e) { if (e.name !== 'AbortError') throw e }
+  }
+  $('save').onclick = async () => {
+    const url = URL.createObjectURL(await file())
+    Object.assign(document.createElement('a'), { href: url, download: 'tibyan.png' }).click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+  $('shut').onclick = () => $('sheet').close()
+}
+</script>
+</body>
+</html>

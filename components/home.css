@@ -1,0 +1,82 @@
+.stage{overflow:clip;background:var(--leather)}
+.home-book .leaf{display:grid;--band:44px}
+/* a gilded border, like the opening pages of a manuscript */
+.frame{display:grid;min-height:0;margin:clamp(14px,3cqh,30px) clamp(26px,3.4cqw,40px);border:var(--band) solid transparent;border-image:url(/art/frame.webp) 96 / var(--band) round}
+.inner{display:flex;flex-direction:column;justify-content:center;min-height:0;width:min(100% - 24px,560px);margin-inline:auto;text-align:center}
+.home-book h1{line-height:1}
+.home-book h1 .name{font-size:clamp(70px,min(20cqw,16.5cqh),165px)}
+.home-book h1+.curl{width:clamp(140px,28cqw,210px);margin:clamp(8px,2cqh,20px) auto clamp(10px,2.4cqh,20px)}
+.lead{max-width:19em;margin-inline:auto;text-wrap:balance;font-size:clamp(20px,min(3.3cqw,3.4cqh),27px);line-height:1.75}
+form{margin:clamp(8px,2.2cqh,26px) auto 0;width:min(100%,430px)}
+label{display:block;margin-bottom:4px;font:400 21px/1.5 var(--title);color:var(--red)}
+input{width:100%;height:56px;padding:0 18px;border:1px solid var(--gold);border-radius:0;box-shadow:inset 0 0 0 3px #ead5b0,inset 0 0 0 4px #9b783b66;background:#ead5b0;color:var(--ink);font:21px/1.4 var(--body);appearance:none}
+input::placeholder{color:#7a6041;opacity:1}
+.last{align-self:center;margin-top:clamp(4px,1.4cqh,16px);min-height:44px;display:grid;place-items:center;font:400 20px/1.5 var(--title)}
+
+.inner.tall{justify-content:flex-start;padding-top:12px}
+.inner.tall .plate{flex:none;align-self:center;width:230px;height:66px;font-size:27px}
+.home-book .scroll{flex:1;min-height:0;overflow-y:auto;margin-top:8px;padding-inline:6px;scrollbar-width:thin;scrollbar-color:var(--stain) transparent;text-align:start}
+.home-book ol{list-style:none;margin:0;padding:0}
+.surahs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));column-gap:26px}
+.surahs a{min-height:50px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #b0925d66;color:var(--ink);text-decoration:none}
+.surahs a:hover{background:#c39d622e}
+.surahs i{flex:none;width:1.9em;font:400 17px/1 var(--body);color:var(--soft);text-align:center}
+.surahs b{flex:1;font:400 22px/1.5 var(--mushaf)}
+.surahs small{font:400 17px/1.3 var(--title);color:var(--red)}
+.ayat a{display:block;padding:8px 4px 10px;border-bottom:1px solid #b0925d66;color:var(--ink);text-decoration:none}
+.ayat a:hover{background:#c39d622e}
+.ayat .quran{display:block;font:24px/2 var(--mushaf)}
+.ayat small{font-size:17px;color:var(--soft)}
+.count{margin:10px 4px 4px;color:var(--soft);font-size:18px;line-height:1.7}
+.about{align-self:center;min-height:44px;display:grid;place-items:center;font:400 18px/1.4 var(--title);color:var(--soft)}
+
+/* Things that turn on the spine: the board, two blank leaves, then the leaf with the text.
+   While closed they lie over the left leaf; --z keeps them stacked in both positions. */
+.flip,.home-book>.left{grid-row:1}
+.flip{grid-column:1;position:relative;display:grid;min-height:0;transform-origin:left center}
+.home-book>.left{grid-column:2}
+.board{--z:5;--wait:.5s}.fly1{--z:4;--wait:.8s}.fly2{--z:3;--wait:1.05s}.flip.text{--z:2;--wait:1.3s}
+.face,.verso{position:absolute;inset:0;backface-visibility:hidden}
+.flip .right{backface-visibility:hidden}
+.face{background:linear-gradient(90deg,#8d6c3f66,transparent 22%),var(--paper)}
+.verso{transform:rotateY(180deg);background:linear-gradient(270deg,#8d6c3f66,transparent 22%),#dcc397}
+.cover{display:grid;place-content:center;background:var(--leather) url(/art/cover-wide.webp) center/100% 100%}
+.cover .name{font-size:min(8vw,17svh);color:#f8e8c4}
+.shade{position:absolute;inset:7px 50% 7px 0;background:linear-gradient(270deg,#3a241099,#3a241033);opacity:0;pointer-events:none}
+.stage:not(.opening) :is(.board,.fly1,.fly2,.verso,.shade){display:none}
+
+.opening{height:100svh;overflow:hidden;perspective:2600px}
+.opening .book{transform-style:preserve-3d;transform-origin:25% 50%;background:none;animation:camera 3.6s .5s cubic-bezier(.45,.02,.2,1) both}
+.opening .flip{transform-style:preserve-3d;transform:translateZ(calc(var(--z)*-1px));animation:turn 3s var(--wait) cubic-bezier(.45,.05,.25,1) both}
+.opening .shade{animation:light 3s 1s ease-out both}
+.home-book h1+.curl path{stroke-dasharray:1;animation:write 1s 4s ease-out both}
+.skip h1+.curl path{animation:none!important}
+/* closed, one page-wide cover fills the screen from side to side */
+@keyframes camera{from{translate:25%;scale:2.04}}
+@keyframes turn{from{transform:rotateY(-180deg) translateZ(calc(var(--z)*-1px))}}
+@keyframes light{from{opacity:1}}
+@keyframes write{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+@media(max-width:899px){
+  .stage{background:none}
+  .home-book .leaf{--band:36px}
+  .frame{margin:12px}
+  .leaf.right .frame{min-height:min(calc(100svh - 24px),700px)}
+  .inner{width:calc(100% - 32px)}
+  .home-book h1 .name{font-size:clamp(72px,24cqw,140px)}
+  .inner.tall{padding-block:18px}
+  .home-book .scroll{overflow:visible;flex:none}
+  .surahs{grid-template-columns:1fr}
+  .shade{display:none}
+  /* one upright page: the board and leaves swing off it to the right */
+  .opening{perspective:none}
+  .opening .book{animation:none;transform-style:flat}
+  .opening .flip.text{animation:none;transform:none;transform-style:flat}
+  .flip.text .verso,.face{display:none}
+  .board,.fly1,.fly2{position:absolute;inset:0;z-index:var(--z);height:100svh}
+  .opening :is(.board,.fly1,.fly2){transform:none;transform-origin:right center;transform-style:flat;animation:swing 2.6s var(--wait) cubic-bezier(.5,.05,.4,1) both}
+  .verso{transform:none;backface-visibility:visible}
+  .cover{background-image:url(/art/cover-tall.webp)}
+  .cover .name{font-size:21vw}
+  @keyframes swing{from{transform:perspective(1500px)}to{transform:perspective(1500px) rotateY(100deg);visibility:hidden}}
+}

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سورة المسد - تبيان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Noto+Nastaliq+Urdu:wght@700&display=swap">
+<style>
+/* Colours are measured from the Qur'an leaf the owner chose as reference:
+   paper #dfc499, stained margin #b0925d, illumination #bf985f, its frame #9b783b.
+   One light look for everyone: the owner rejected a dark version. */
+:root{
+  color-scheme:light;
+  --paper:#e2c99f;
+  --stain:#b0925d;
+  --ink:#33241a;
+  --soft:#654a2a;
+  --red:#92301d;
+  --gold:#9b783b;
+  --leather:#a47c47;
+  --edge:#d9bd8b;
+}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:20px/1.9 Amiri,"Traditional Arabic",serif;overflow-x:clip}
+a{color:var(--red);text-underline-offset:6px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+[hidden]{display:none!important}
+
+/* The name, in nastaliq. The font leaves tall room around the word, so lines are set tight. */
+.name{display:inline-block;font:700 1em/1.9 "Noto Nastaliq Urdu",serif;color:var(--ink);white-space:nowrap}
+
+/* An open book that is the whole screen: right leaf, left leaf, fold in the middle. */
+.book{display:grid;grid-template-columns:1fr 1fr;height:max(100svh,600px);background:var(--leather);padding:7px 0}
+.leaf{position:relative;isolation:isolate;overflow:hidden;background:var(--paper);container-type:size;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px clamp(24px,4.5vw,96px)}
+.leaf>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+/* outer side: the stacked edges of the other leaves; inner side: the fold */
+.leaf::before,.leaf::after{content:"";position:absolute;inset-block:0;pointer-events:none}
+.leaf::before{width:14px;background:repeating-linear-gradient(90deg,var(--edge) 0 1px,#a5824d 1px 2px,var(--edge) 2px 4px)}
+.leaf::after{width:clamp(40px,6vw,120px)}
+.right::before{right:0}.left::before{left:0}
+.right::after{left:0;background:linear-gradient(90deg,#6b48246b,#6b48241f 35%,transparent)}
+.left::after{right:0;background:linear-gradient(270deg,#6b48246b,#6b48241f 35%,transparent)}
+@media(max-width:899px){
+  .book{display:block;height:auto;padding:0}
+  .leaf{container-type:inline-size;min-height:100svh;padding:28px 24px}
+  .leaf::after{display:none}
+  .leaf::before{width:8px;right:auto;left:0}
+}
+
+.unwan{position:relative;align-self:center;width:min(100%,680px);height:clamp(104px,16cqh,150px);display:grid;place-content:center;color:#33210f}
+.unwan canvas,.unwan svg{position:absolute;inset:0;width:100%;height:100%}
+.unwan>div{position:relative}
+h1{margin:0;font:700 clamp(38px,min(7cqh,9cqw),66px)/1.3 "Aref Ruqaa",Amiri,serif}
+.unwan p{margin:-4px 0 0;font:400 clamp(17px,2.6cqh,23px)/1.3 "Aref Ruqaa",Amiri,serif}
+.quran p{margin:0;font-family:"Amiri Quran",Amiri,serif}
+.basmala{padding-top:clamp(4px,2cqh,24px);font-size:clamp(23px,min(4cqh,6.4cqw),40px);line-height:2.1}
+.ayat{font-size:clamp(25px,min(5.3cqh,7.4cqw),54px);line-height:2.1;scroll-margin-top:6px}
+.ayah{display:block}
+.end{white-space:nowrap}
+.aya{position:relative;display:inline-grid;place-items:center;width:1.02em;height:1.02em;vertical-align:-.2em}
+.aya svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.aya b{position:relative;font:700 .42em/1 Amiri,serif;color:#2b1a0b}
+
+.note{display:none;color:var(--red);font:400 27px/1.45 "Aref Ruqaa",Amiri,serif;transform:rotate(-8deg)}
+.stroke{display:block;width:130px;height:24px;overflow:visible;fill:none;stroke:var(--red);stroke-width:1.7;stroke-linecap:round}
+
+.story{text-align:right;outline:0}
+.story>*{width:100%;max-width:640px;margin-inline:auto}
+.story>canvas{max-width:none}
+h2{margin-block:0;font:700 clamp(30px,5cqh,44px)/1.5 "Aref Ruqaa",Amiri,serif;color:var(--red)}
+.under{margin-bottom:14px}
+.matn{font-size:clamp(20px,min(3.2cqh,4cqw),28px);line-height:1.95}
+.matn p{margin:0 0 .3em}
+.source{margin-block:14px 0;font-size:18px;line-height:1.75;color:var(--soft)}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:18px;color:var(--red);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+details p{margin:0;font-size:18px;line-height:1.75;color:var(--soft)}
+.close{display:none}
+.home{position:absolute;bottom:14px;left:40px;font-size:26px;width:auto}
+
+@media(max-width:899px){
+  .right{justify-content:flex-start}
+  .unwan{height:116px}
+  h1{font-size:42px}.unwan p{font-size:18px}
+  .basmala{font-size:clamp(23px,6.6cqw,34px);padding-top:18px;line-height:2.2}
+  .ayat{font-size:clamp(23px,7.6cqw,42px);line-height:2.25;cursor:pointer}
+  .note{display:block;align-self:flex-end;margin:16px 0 0 4px}
+  .home{position:static;align-self:center;margin-top:auto;padding-top:24px}
+  .left .home{display:none}
+  /* the story lies over the foot of the leaf, with the ayat still in sight above it */
+  .story{display:none;position:fixed;inset:auto 6px 0;z-index:5;min-height:0;max-height:60svh;overflow-y:auto;padding:22px 26px max(26px,env(safe-area-inset-bottom));box-shadow:0 -6px 22px #5a3d1a88;animation:slide .45s ease-out}
+  .open .story{display:block}
+  .open .book{padding-bottom:60svh}
+  .story>canvas{height:auto}
+  .story h2{font-size:28px}.matn{font-size:20px}.source,summary,details p{font-size:17px}
+  .close{display:block;float:left;width:auto;min-width:52px;height:44px;font-size:17px;color:var(--soft)}
+  @keyframes slide{from{transform:translateY(100%)}}
+}
+@media(min-width:900px){.right .home{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- a slightly unsteady hand; used on ornament only, never on the text -->
+  <filter id="hand" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <radialGradient id="gold"><stop stop-color="#d6b67d"/><stop offset=".75" stop-color="#c39d62"/><stop offset="1" stop-color="#a88448"/></radialGradient>
+  <g id="disc" filter="url(#hand)"><path d="M0-46C15-50 26-40 23-31 34-36 47-26 44-11 54-2 50 16 38 20 40 34 26 45 13 39 6 50-10 49-16 39-30 43-42 31-38 18-50 11-51-6-41-13-43-28-29-38-20-32-19-43-10-48 0-46Z" fill="url(#gold)" stroke="#7a5527" stroke-width="2.6"/></g>
+</defs></svg>
+
+<main class="book">
+  <article class="leaf right" id="leaf">
+    <canvas data-paper="7" aria-hidden="true"></canvas>
+    <header class="unwan">
+      <canvas id="leafgold" aria-hidden="true"></canvas><svg id="tawriq" aria-hidden="true"></svg>
+      <div><h1>سُورَةُ المَسَد</h1><p>مكية، وآياتها خمس</p></div>
+    </header>
+    <section class="quran" aria-label="نص السورة">
+      <p class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <p class="ayat" id="ayat"><span class="ayah">تَبَّتْ يَدَآ أَبِى لَهَبࣲ <span class="end">وَتَبَّ&nbsp;<span class="aya" role="img" aria-label="آية 1"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#disc"/></svg><b aria-hidden="true">١</b></span></span></span> <span class="ayah">مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا <span class="end">كَسَبَ&nbsp;<span class="aya" role="img" aria-label="آية 2"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#disc"/></svg><b aria-hidden="true">٢</b></span></span></span> <span class="ayah">سَيَصْلَىٰ نَارࣰا ذَاتَ <span class="end">لَهَبࣲ&nbsp;<span class="aya" role="img" aria-label="آية 3"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#disc"/></svg><b aria-hidden="true">٣</b></span></span></span> <span class="ayah">وَٱمْرَأَتُهُۥ حَمَّالَةَ <span class="end">ٱلْحَطَبِ&nbsp;<span class="aya" role="img" aria-label="آية 4"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#disc"/></svg><b aria-hidden="true">٤</b></span></span></span> <span class="ayah">فِى جِيدِهَا حَبْلࣱ مِّن <span class="end">مَّسَدٍۭ&nbsp;<span class="aya" role="img" aria-label="آية 5"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#disc"/></svg><b aria-hidden="true">٥</b></span></span></span></p>
+    </section>
+    <button class="note" id="note" aria-expanded="false" aria-controls="story">قصة نزولها
+      <svg class="stroke" viewBox="0 0 124 26" aria-hidden="true"><path d="M116 7C92 1 60 13 34 8 18 5 6 10 10 16c4 6 16 1 12-5"/></svg>
+    </button>
+    <a class="home" href="index.html" aria-label="تبيان، الصفحة الرئيسية"><span class="name">تبيان</span></a>
+  </article>
+
+  <aside class="leaf left story" id="story" tabindex="-1" aria-labelledby="story-title">
+    <canvas data-paper="19" aria-hidden="true"></canvas>
+    <button class="close" id="close">إغلاق</button>
+    <h2 id="story-title">قصة نزولها</h2>
+    <svg class="stroke under" viewBox="0 0 124 26" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><path d="M116 7C92 1 60 13 34 8 18 5 6 10 10 16c4 6 16 1 12-5"/></svg>
+    <div class="matn"><p>عَنِ ابْنِ عَبَّاسٍ ـ رضى الله عنهما ـ قَالَ صَعِدَ النَّبِيُّ صلى الله عليه وسلم الصَّفَا ذَاتَ يَوْمٍ فَقَالَ «يَا صَبَاحَاهْ» فَاجْتَمَعَتْ إِلَيْهِ قُرَيْشٌ قَالُوا مَا لَكَ قَالَ «أَرَأَيْتُمْ لَوْ أَخْبَرْتُكُمْ أَنَّ الْعَدُوَّ يُصَبِّحُكُمْ أَوْ يُمَسِّيكُمْ أَمَا كُنْتُمْ تُصَدِّقُونِي».</p>
+<p>قَالُوا بَلَى.</p>
+<p>قَالَ «فَإِنِّي نَذِيرٌ لَكُمْ بَيْنَ يَدَىْ عَذَابٍ شَدِيدٍ».</p>
+<p>فَقَالَ أَبُو لَهَبٍ تَبًّا لَكَ أَلِهَذَا جَمَعْتَنَا فَأَنْزَلَ اللَّهُ ﴿تَبَّتْ يَدَا أَبِي لَهَبٍ﴾.</p></div>
+    <p class="source">صحيح البخاري، كتاب تفسير القرآن، حديث ٤٨٠١.<br>والحادثة في صحيح مسلم أيضًا، كتاب الإيمان، حديث ٢٠٨.</p>
+    <details id="isnad"><summary>أول السند</summary><p>حَدَّثَنَا عَلِيُّ بْنُ عَبْدِ اللَّهِ، حَدَّثَنَا مُحَمَّدُ بْنُ خَازِمٍ، حَدَّثَنَا الأَعْمَشُ، عَنْ عَمْرِو بْنِ مُرَّةَ، عَنْ سَعِيدِ بْنِ جُبَيْرٍ،</p></details>
+    <a class="home" href="index.html" aria-label="تبيان، الصفحة الرئيسية"><span class="name">تبيان</span></a>
+  </aside>
+</main>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id)
+// Smooth random field: the same place always gets the same value, so the paper never flickers.
+const hash = (x, y, s) => { const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return n - Math.floor(n) }
+const noise = (x, y, s, period = 1e9) => {                                        // period: repeat every so many cells
+  const i = Math.floor(x), j = Math.floor(y), f = (t) => t * t * (3 - 2 * t), u = f(x - i), v = f(y - j)
+  const h = (a, b) => hash(a % period, b % period, s)
+  const top = h(i, j) * (1 - u) + h(i + 1, j) * u
+  return top * (1 - v) + (h(i, j + 1) * (1 - u) + h(i + 1, j + 1) * u) * v
+}
+const cloud = (x, y, s) => noise(x, y, s) * .55 + noise(x * 2.1, y * 2.1, s + 1) * .28 + noise(x * 4.3, y * 4.3, s + 2) * .17
+const clamp = (v) => Math.max(0, Math.min(1, v))
+
+const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+const rgb = (name) => {
+  const el = document.createElement('i'); el.style.color = `var(${name})`; document.body.append(el)
+  probe.fillStyle = getComputedStyle(el).color; el.remove(); probe.fillRect(0, 0, 1, 1)
+  return [...probe.getImageData(0, 0, 1, 1).data]
+}
+const paint = (canvas, scale, pixel, W = canvas.offsetWidth, H = canvas.offsetHeight) => {
+  if (!W || !H) return
+  const w = canvas.width = Math.ceil(W / scale), h = canvas.height = Math.ceil(H / scale)
+  const g = canvas.getContext('2d'), img = g.createImageData(w, h)
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) img.data.set(pixel(x * scale, y * scale, W, H), (y * w + x) * 4)
+  g.putImageData(img, 0, 0)
+}
+// Large, soft stains are drawn small and enlarged; fine grain is one tile laid over them.
+const surface = (canvas, stains, grain, W = canvas.offsetWidth, H = canvas.offsetHeight) => {
+  if (!W || !H) return
+  const small = document.createElement('canvas'), tile = document.createElement('canvas')
+  paint(small, 5, stains, W, H)
+  paint(tile, 1, (x, y) => { const v = grain(x, y); return v < 0 ? [70, 45, 15, -v * 255] : [255, 240, 205, v * 255] }, 256, 256)
+  canvas.width = W; canvas.height = H
+  const g = canvas.getContext('2d')
+  g.imageSmoothingQuality = 'high'
+  g.drawImage(small, 0, 0, W, H)
+  g.fillStyle = g.createPattern(tile, 'repeat'); g.fillRect(0, 0, W, H)
+}
+
+const fibres = (x, y) => (hash(Math.floor(((x + hash(0, y, 7) * 256) % 256) / 32), y, 8) - .5) * .07 + (hash(x, y, 9) - .5) * .06
+const paper = (canvas, W, H) => {
+  const s = +canvas.dataset.paper, a = rgb('--paper'), b = rgb('--stain')
+  surface(canvas, (x, y, W, H) => {
+    const edge = Math.min(x, W - x, y, H - y) + (cloud(x / 34, y / 34, s) - .5) * 46
+    const damp = cloud(x / 210, y / 210, s + 9)                                  // old water stain
+    const rim = clamp((damp - .56) * 9) * .13 + clamp((damp - .6) * 3) * .12
+    const k = clamp(.06 + clamp(1 - edge / 46) ** 2 * .4 + (cloud(x / 95, y / 95, s + 5) - .4) * .34 + rim)
+    return [0, 1, 2].map((c) => a[c] + (b[c] - a[c]) * k).concat(255)
+  }, fibres, W, H)
+}
+
+// Gold leaf: uneven tone, rubbed away near the edges so the paper shows through.
+// band: gild only a border this wide, for the frame of a whole page.
+const gilding = (canvas, W, H, band = Infinity) => paint(canvas, band < Infinity ? 2 : 1.5, (x, y, W, H) => {
+  const t = clamp(cloud(x / 40, y / 22, 60) * 1.5 - .3 + (hash(x, y, 61) - .5) * .12)
+  const edge = Math.min(x, W - x, y, H - y)
+  const worn = clamp((cloud(x / 13, y / 13, 62) - .67) * 7) * .55
+  const alpha = clamp((edge - 1 + (cloud(x / 9, y / 9, 63) - .5) * 5) / 2) * (1 - worn) * clamp((band - edge + (cloud(x / 9, y / 9, 64) - .5) * 5) / 2)
+  return [176 + 32 * t, 134 + 38 * t, 76 + 36 * t, 255 * alpha]
+}, W, H)
+
+// Vegetal scroll: one stem waves along the band and curls into each loop, putting out leaves.
+const vine = (W, H) => {
+  const R = H * .33, count = Math.max(2, Math.round(W / (2 * R))), step = W / count
+  let stem = '', leaves = ''
+  for (let i = 0; i < count; i++) {
+    const cx = step * (i + .5), cy = H / 2, up = i % 2 ? -1 : 1, pts = []
+    const p = (a, r) => [cx + Math.cos(a) * r * (step / 2 / R), cy + Math.sin(a) * r * up]
+    for (let a = Math.PI; a <= 4.5 * Math.PI; a += .16) {
+      const r = a < 2 * Math.PI ? R : R * (1 - .82 * (a - 2 * Math.PI) / (2.5 * Math.PI))
+      pts.push(p(a, r))
+      const n = pts.length
+      if (n % 5 === 0) {
+        const [x, y] = p(a, r), side = n % 10 ? 1 : -1
+        const turn = (Math.atan2(y - pts[n - 2][1], x - pts[n - 2][0]) * 180) / Math.PI + side * 48
+        const L = R * (a < 2 * Math.PI ? .42 : .3)
+        leaves += `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed()})" d="M0 0C${L * .3} ${-L * .42} ${L * .8} ${-L * .3} ${L} 0C${L * .7} ${L * .1} ${L * .35} ${L * .26} 0 0"/>`
+      }
+    }
+    stem += 'M' + pts.map((q) => q.map((v) => v.toFixed(1)).join(' ')).join('L')
+    const [fx, fy] = pts.at(-1)
+    for (let k = 0; k < 5; k++) leaves += `<circle cx="${fx + Math.cos(k * 1.257) * R * .13}" cy="${fy + Math.sin(k * 1.257) * R * .13}" r="${R * .09}"/>`
+  }
+  return `<path d="${stem}" fill="none" stroke="var(--vine,#7a5527)" stroke-width="1.5"/><g fill="var(--vine,#85602f)">${leaves}</g>`
+}
+const box = (d, W, H, w) => `<rect x="${d}" y="${d}" width="${W - 2 * d}" height="${H - 2 * d}" fill="none" stroke="var(--vine,#6f4a22)" stroke-width="${w}"/>`
+
+// A single panel: the scroll fades towards the middle, where the title goes.
+const tawriq = (svg) => {
+  const id = svg.id, W = svg.clientWidth, H = svg.clientHeight
+  svg.innerHTML = `<defs><radialGradient id="${id}-clear" gradientUnits="userSpaceOnUse" cx="${W / 2}" cy="${H / 2}" r="${W * .4}" gradientTransform="translate(0 ${H * .05}) scale(1 .9)"><stop offset=".35" stop-color="#000"/><stop offset=".8" stop-color="#fff"/></radialGradient><mask id="${id}-m"><rect width="100%" height="100%" fill="url(#${id}-clear)"/></mask></defs>
+    <g filter="url(#hand)"><g mask="url(#${id}-m)" opacity=".8">${vine(W, H)}</g>${box(3, W, H, 1.6)}${box(7, W, H, .8)}</g>`
+}
+// A border around a whole page, as on the opening pages of a manuscript.
+const border = (svg, band) => {
+  const W = svg.clientWidth, H = svg.clientHeight, long = W - 2 * band, tall = H - 2 * band
+  svg.innerHTML = `<g filter="url(#hand)"><g opacity=".8">
+    <g transform="translate(${band} 0)">${vine(long, band)}</g><g transform="translate(${band} ${H}) scale(1 -1)">${vine(long, band)}</g>
+    <g transform="translate(${band} ${band}) rotate(90)">${vine(tall, band)}</g><g transform="translate(${W - band} ${band}) scale(-1 1) rotate(90)">${vine(tall, band)}</g></g>
+    ${box(2, W, H, 2)}${box(6, W, H, .8)}${box(band - 5, W, H, .8)}${box(band - 1, W, H, 1.8)}</g>`
+}
+
+  const redraw = () => {
+    for (const c of document.querySelectorAll('[data-paper]')) paper(c, c.offsetWidth, c.parentElement.scrollHeight)
+    gilding($('leafgold')); tawriq($('tawriq'))
+  }
+  let timer
+  const resized = new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(redraw, 80) })
+  resized.observe($('leaf')); resized.observe($('story'))
+  $('isnad').addEventListener('toggle', redraw)
+  redraw()
+
+  // Wide screens always show the story on the left leaf; on a phone it opens over the page.
+  const phone = matchMedia('(max-width:899px)')
+  const show = (open) => {
+    if (!phone.matches) return
+    document.body.classList.toggle('open', open)
+    $('note').setAttribute('aria-expanded', open)
+    if (open) { redraw(); $('ayat').scrollIntoView() }
+    ;(open ? $('story') : $('note')).focus({ preventScroll: true })
+  }
+  $('note').onclick = () => show(!document.body.classList.contains('open'))
+  $('ayat').onclick = () => show(true)
+  $('close').onclick = () => show(false)
+  if (location.hash === '#qissa') show(true)
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('open')) show(false) })
+}
+</script>
+</body>
+</html>

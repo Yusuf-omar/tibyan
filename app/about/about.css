@@ -1,0 +1,6 @@
+.about-page{max-width:720px;margin:0 auto;padding:20px 24px 80px;font-size:21px}
+.about-page .home{font-size:52px;text-decoration:none}
+.about-page>.curl{width:130px;margin-bottom:26px}
+.about-page h1{font:700 40px/1.4 var(--title)}
+.about-page h2{margin-top:30px;font:700 29px/1.5 var(--title);color:var(--red)}
+.about-page ul{margin:4px 0;padding-inline-start:26px}

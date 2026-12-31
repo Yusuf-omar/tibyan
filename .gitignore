@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*
+
+# written by next dev
+AGENTS.md
+
+# built from data/sources by: npm run data
+public/data
+data/quran.json
+data/stories.json

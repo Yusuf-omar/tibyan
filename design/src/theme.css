@@ -1,0 +1,42 @@
+/* Colours are measured from the Qur'an leaf the owner chose as reference:
+   paper #dfc499, stained margin #b0925d, illumination #bf985f, its frame #9b783b.
+   One light look for everyone: the owner rejected a dark version. */
+:root{
+  color-scheme:light;
+  --paper:#e2c99f;
+  --stain:#b0925d;
+  --ink:#33241a;
+  --soft:#654a2a;
+  --red:#92301d;
+  --gold:#9b783b;
+  --leather:#a47c47;
+  --edge:#d9bd8b;
+}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:20px/1.9 Amiri,"Traditional Arabic",serif;overflow-x:clip}
+a{color:var(--red);text-underline-offset:6px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+[hidden]{display:none!important}
+
+/* The name, in nastaliq. The font leaves tall room around the word, so lines are set tight. */
+.name{display:inline-block;font:700 1em/1.9 "Noto Nastaliq Urdu",serif;color:var(--ink);white-space:nowrap}
+
+/* An open book that is the whole screen: right leaf, left leaf, fold in the middle. */
+.book{display:grid;grid-template-columns:1fr 1fr;height:max(100svh,600px);background:var(--leather);padding:7px 0}
+.leaf{position:relative;isolation:isolate;overflow:hidden;background:var(--paper);container-type:size;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px clamp(24px,4.5vw,96px)}
+.leaf>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+/* outer side: the stacked edges of the other leaves; inner side: the fold */
+.leaf::before,.leaf::after{content:"";position:absolute;inset-block:0;pointer-events:none}
+.leaf::before{width:14px;background:repeating-linear-gradient(90deg,var(--edge) 0 1px,#a5824d 1px 2px,var(--edge) 2px 4px)}
+.leaf::after{width:clamp(40px,6vw,120px)}
+.right::before{right:0}.left::before{left:0}
+.right::after{left:0;background:linear-gradient(90deg,#6b48246b,#6b48241f 35%,transparent)}
+.left::after{right:0;background:linear-gradient(270deg,#6b48246b,#6b48241f 35%,transparent)}
+@media(max-width:899px){
+  .book{display:block;height:auto;padding:0}
+  .leaf{container-type:inline-size;min-height:100svh;padding:28px 24px}
+  .leaf::after{display:none}
+  .leaf::before{width:8px;right:auto;left:0}
+}

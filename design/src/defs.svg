@@ -1,0 +1,6 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- a slightly unsteady hand; used on ornament only, never on the text -->
+  <filter id="hand" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <radialGradient id="gold"><stop stop-color="#d6b67d"/><stop offset=".75" stop-color="#c39d62"/><stop offset="1" stop-color="#a88448"/></radialGradient>
+  <g id="disc" filter="url(#hand)"><path d="M0-46C15-50 26-40 23-31 34-36 47-26 44-11 54-2 50 16 38 20 40 34 26 45 13 39 6 50-10 49-16 39-30 43-42 31-38 18-50 11-51-6-41-13-43-28-29-38-20-32-19-43-10-48 0-46Z" fill="url(#gold)" stroke="#7a5527" stroke-width="2.6"/></g>
+</defs></svg>

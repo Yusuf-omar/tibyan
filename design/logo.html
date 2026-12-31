@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوجو تبيان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Noto+Nastaliq+Urdu:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rakkas&display=swap">
+<style>
+/* Colours are measured from the Qur'an leaf the owner chose as reference:
+   paper #dfc499, stained margin #b0925d, illumination #bf985f, its frame #9b783b.
+   One light look for everyone: the owner rejected a dark version. */
+:root{
+  color-scheme:light;
+  --paper:#e2c99f;
+  --stain:#b0925d;
+  --ink:#33241a;
+  --soft:#654a2a;
+  --red:#92301d;
+  --gold:#9b783b;
+  --leather:#a47c47;
+  --edge:#d9bd8b;
+}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:20px/1.9 Amiri,"Traditional Arabic",serif;overflow-x:clip}
+a{color:var(--red);text-underline-offset:6px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+[hidden]{display:none!important}
+
+/* The name, in nastaliq. The font leaves tall room around the word, so lines are set tight. */
+.name{display:inline-block;font:700 1em/1.9 "Noto Nastaliq Urdu",serif;color:var(--ink);white-space:nowrap}
+
+/* An open book that is the whole screen: right leaf, left leaf, fold in the middle. */
+.book{display:grid;grid-template-columns:1fr 1fr;height:max(100svh,600px);background:var(--leather);padding:7px 0}
+.leaf{position:relative;isolation:isolate;overflow:hidden;background:var(--paper);container-type:size;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px clamp(24px,4.5vw,96px)}
+.leaf>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+/* outer side: the stacked edges of the other leaves; inner side: the fold */
+.leaf::before,.leaf::after{content:"";position:absolute;inset-block:0;pointer-events:none}
+.leaf::before{width:14px;background:repeating-linear-gradient(90deg,var(--edge) 0 1px,#a5824d 1px 2px,var(--edge) 2px 4px)}
+.leaf::after{width:clamp(40px,6vw,120px)}
+.right::before{right:0}.left::before{left:0}
+.right::after{left:0;background:linear-gradient(90deg,#6b48246b,#6b48241f 35%,transparent)}
+.left::after{right:0;background:linear-gradient(270deg,#6b48246b,#6b48241f 35%,transparent)}
+@media(max-width:899px){
+  .book{display:block;height:auto;padding:0}
+  .leaf{container-type:inline-size;min-height:100svh;padding:28px 24px}
+  .leaf::after{display:none}
+  .leaf::before{width:8px;right:auto;left:0}
+}
+
+main{display:grid;grid-template-columns:1fr 1fr}
+section{position:relative;display:grid;place-items:center;min-height:300px;padding:20px 16px 48px;border:1px solid #b0925d66;overflow:hidden}
+section p{position:absolute;bottom:8px;margin:0;font-size:17px;color:var(--soft)}
+.main{grid-column:1/-1;min-height:min(60svh,520px)}
+.logo{display:grid;justify-items:center;font-size:var(--s,96px)}
+.logo svg{width:2.1em;margin-top:.02em;overflow:visible;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round}
+.main .logo{--s:clamp(96px,15vw,200px);translate:0 -8%}
+.dark{background:var(--leather)}.dark .name{color:#f8e8c4}.dark svg{stroke:#7d1f10}.dark p{color:#33210f}
+.icons{display:flex;align-items:end;gap:26px}
+.icon{display:grid;place-items:center;width:var(--s);height:var(--s);border-radius:22%;background:var(--paper);box-shadow:0 0 0 1px #9b783b;overflow:hidden}
+.icon .name{font-size:calc(var(--s)*.31);translate:0 -.3em}
+.icon.dark{background:var(--leather)}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <section class="main"><div class="logo"><span class="name">تبيان</span><svg viewBox="0 0 124 26"><path d="M116 7C92 1 60 13 34 8 18 5 6 10 10 16c4 6 16 1 12-5"/></svg></div><p>الاختيار الأساسي: نستعليق، مع جرّة قلم حمراء</p></section>
+  <section class="dark"><div class="logo"><span class="name">تبيان</span><svg viewBox="0 0 124 26"><path d="M116 7C92 1 60 13 34 8 18 5 6 10 10 16c4 6 16 1 12-5"/></svg></div><p>على الجلد</p></section>
+  <section><div class="icons">
+    <span class="icon" style="--s:140px"><span class="name">تبيان</span></span><span class="icon dark" style="--s:84px"><span class="name">تبيان</span></span><span class="icon" style="--s:52px"><span class="name">تبيان</span></span>
+  </div><p>الأيقونة</p></section>
+  <section><span class="name" style="font:400 120px/1.6 Rakkas">تبيـــان</span><p>بديل ١: مدّة طويلة زي بسملة المخطوطات</p></section>
+  <section><span class="name" style="font:700 130px/1.6 'Aref Ruqaa'">تبيان</span><p>بديل ٢: نفس خط العناوين</p></section>
+</main></body>
+</html>

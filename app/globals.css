@@ -1,0 +1,38 @@
+/* Colours are measured from the Qur'an leaf the owner chose as reference. One light look for everyone. */
+:root{
+  color-scheme:light;
+  --paper:#e2c99f; --stain:#b0925d; --ink:#33241a; --soft:#654a2a; --red:#92301d; --gold:#9b783b; --leather:#a47c47; --edge:#d9bd8b;
+  --title:var(--ruqaa),var(--amiri),serif; --body:var(--amiri),"Traditional Arabic",serif; --mushaf:var(--quran),var(--amiri),serif;
+}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:20px/1.9 var(--body);overflow-x:clip}
+a{color:var(--red);text-underline-offset:6px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+
+.name{display:inline-block;font:700 1em/1.9 var(--nastaliq),serif;color:var(--ink);white-space:nowrap}
+.curl{display:block;overflow:visible;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round}
+/* gilded panels, drawn once by design/assets.html */
+.plate{display:grid;place-content:center;text-align:center;color:#33210f;background:url(/art/plate.webp) center/100% 100%;font:700 27px/1.2 var(--title);text-decoration:none}
+
+/* An open book that is the whole screen: right leaf, left leaf, fold in the middle. */
+.book{position:relative;display:grid;grid-template-columns:1fr 1fr;height:max(100svh,600px);background:var(--leather);padding:7px 0}
+.leaf{position:relative;isolation:isolate;overflow:hidden;container-type:size;height:100%;background:var(--paper) url(/art/paper-1.webp) center/100% 100%}
+.leaf.left{background-image:url(/art/paper-2.webp)}
+.leaf::before,.leaf::after{content:"";position:absolute;inset-block:0;pointer-events:none}
+.leaf::before{width:14px;background:repeating-linear-gradient(90deg,var(--edge) 0 1px,#a5824d 1px 2px,var(--edge) 2px 4px)}
+.leaf::after{width:clamp(40px,6vw,120px)}
+.right::before{right:0}.left::before{left:0}
+.right::after{left:0;background:linear-gradient(90deg,#6b48246b,#6b48241f 35%,transparent)}
+.left::after{right:0;background:linear-gradient(270deg,#6b48246b,#6b48241f 35%,transparent)}
+@media(max-width:899px){
+  .book{display:block;height:auto;padding:0;background:none}
+  .leaf,.leaf.left{container-type:inline-size;height:auto;background:none;overflow:visible}
+  .leaf::before,.leaf::after{display:none}
+  /* a phone scrolls over one sheet that stays put */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/art/paper-tall.webp) center/100% 100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
