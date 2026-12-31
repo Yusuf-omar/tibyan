@@ -19,3 +19,7 @@ data/stories.json
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# frames and videos made by promo/
+promo/shots
+promo/*.mp4

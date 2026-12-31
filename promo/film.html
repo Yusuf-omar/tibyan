@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr"><head><meta charset="utf-8"><title>promo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Nastaliq+Urdu:wght@700&family=Amiri:wght@700&display=block">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#a47c47}
+#film,.scene,.cam{position:absolute;inset:0}
+#film{overflow:hidden}
+.scene{overflow:hidden;perspective:2300px;visibility:hidden}
+.cam,.cam *{transform-style:preserve-3d}
+.table{background:radial-gradient(ellipse 75% 60% at 50% 45%,#0000 30%,#4a2f12b5 120%),url(../public/art/paper-2.webp) center/100% 100%,#c9a872}
+.ob{position:absolute;left:50%;top:50%}
+canvas,img{display:block}
+.word{position:absolute;left:60px;right:60px;top:268px;direction:rtl;text-align:center;font:700 124px/1.28 "Aref Ruqaa";color:#33241a}
+.word span{display:inline-block;margin:0 .1em}
+.word small{display:block;font-size:62px;color:#92301d;line-height:1.5}
+.veil{position:absolute;inset:0 0 auto;height:860px;background:linear-gradient(#e2c99f 45%,#e2c99f00)}
+#wipe{position:absolute;inset:0;perspective:2300px;visibility:hidden}
+#wipe div{position:absolute;inset:-60px;background:linear-gradient(90deg,#7a552766,#0000 18%,#0000 82%,#7a552766),url(../public/art/paper-3.webp) center/100% 100%,#e2c99f;box-shadow:0 0 120px #3a2410aa}
+#dust{position:absolute;inset:0;mix-blend-mode:screen}
+.phone{width:850px;height:1511px;margin:-755px 0 0 -425px;border-radius:64px;overflow:hidden;border:16px solid #7d5629;box-shadow:0 0 0 3px #d1ad72,0 70px 130px #2a1808c0;background:#e2c99f}
+.phone canvas{width:100%;height:100%}
+#ripple{position:absolute;width:300px;height:300px;margin:-150px;border-radius:50%;border:8px solid #92301d;background:#92301d22}
+.book{width:1640px;height:1025px;margin:-512px 0 0 -820px}
+.book canvas{width:100%;height:100%}
+.book i{position:absolute;inset:0;background:#8a6233;border-radius:6px}
+.book i:nth-of-type(-n+7){inset:7px;background:repeating-linear-gradient(#d9bd8b 0 2px,#a5824d 2px 3px)}
+.shade{position:absolute;inset:-90px;background:radial-gradient(closest-side,#2a1808b0,#0000);filter:blur(24px)}
+.card{width:640px;height:800px;margin:-400px 0 0 -320px;position:absolute;left:50%;top:50%}
+.card>*{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;box-shadow:0 40px 90px #2a180899;border:6px solid #a47c47}
+.card>i{transform:rotateY(180deg);background:url(../public/art/cover-tall.webp) center/100% 100%}
+#end{perspective:2300px}
+#board{position:absolute;inset:0;background:url(../public/art/cover-tall.webp) center/100% 100%;transform-origin:right center;box-shadow:0 0 140px #000a}
+#logo{position:absolute;left:0;right:0;top:590px;text-align:center;font:700 250px/1.9 "Noto Nastaliq Urdu";color:#f8e8c4;text-shadow:0 6px 26px #3a241088}
+#curl{position:absolute;left:330px;top:1062px;width:420px;overflow:visible;fill:none;stroke:#8c2413;stroke-width:3;stroke-linecap:round}
+#link{position:absolute;left:110px;right:110px;top:1345px;height:150px;display:grid;place-items:center;background:url(../public/art/plate-wide.webp) center/100% 100%;font:700 53px/1 Amiri;color:#33210f}
+#free{position:absolute;left:0;right:0;top:1200px;text-align:center;direction:rtl;font:400 56px/1.4 "Aref Ruqaa";color:#f8e8c4}
+.sweep{position:absolute;inset:-20%;background:linear-gradient(105deg,#0000 42%,#ffe9b8b0 50%,#0000 58%);mix-blend-mode:soft-light}
+</style></head><body><div id="film">
+  <div class="scene" id="A"><div class="cam"><canvas id="cover" width="1080" height="1920"></canvas></div><div class="sweep" id="s1"></div></div>
+  <div class="scene table" id="B"><div class="cam"><div class="ob" id="plane" style="left:0;top:0;width:1080px;height:14000px"></div></div><div class="veil"></div><div class="word" data-in="6.7" data-out="9.5"><span>١١٤</span> <span>سورة</span><small>المصحف كاملًا</small></div></div>
+  <div class="scene table" id="C"><div class="cam"><div class="ob book" id="book"><div class="shade" style="transform:translateZ(-60px)"></div></div></div><div class="word" data-in="10" data-out="14.7"><span>قلّب</span> <span>صفحاته</span></div></div>
+  <div class="scene table" id="D"><div class="cam"><div class="ob phone" id="phone"><canvas id="screen" width="1080" height="1920"></canvas><div id="ripple"></div></div></div>
+    <div class="word" data-in="15.4" data-out="17.2"><span>اضغط</span> <span>على</span> <span>الآية</span></div><div class="word" data-in="17.4" data-out="20"><span>تعرف</span> <span>قصتها</span></div><div class="word" data-in="20.2" data-out="22.5"><span>وتفسيرها</span></div></div>
+  <div class="scene table" id="E"><div class="cam"><canvas class="ob" id="search" width="2049" height="1281" style="margin:-640px 0 0 -1024px;box-shadow:0 60px 140px #2a1808c0"></canvas></div><div class="veil" style="height:760px"></div><div class="word" data-in="23" data-out="26.9"><span>ابحث</span> <span>بآية</span> <span>أو</span> <span>كلمة</span></div></div>
+  <div class="scene table" id="F"><div class="cam" id="cards"></div><div class="word" data-in="27.4" data-out="30.5"><span>شارك</span> <span>القصة</span></div></div>
+  <div id="wipe"><div></div></div>
+  <div class="scene" id="end"><div id="board"><div class="sweep" id="s2"></div><div id="logo">تبيان</div><svg id="curl" viewBox="0 0 124 26"><path pathLength="1" stroke-dasharray="1" d="M116 7C92 1 60 13 34 8 18 5 6 10 10 16c4 6 16 1 12-5"/></svg><div id="link">tibyan-mushaf.vercel.app</div><div id="free">مجاني، ومن غير تسجيل</div></div></div>
+  <canvas id="dust" width="1080" height="1920"></canvas>
+</div>
+<script>
+const $ = (id) => document.getElementById(id), n3 = (n) => String(n).padStart(3, '0')
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, k) => a + (b - a) * k
+const smooth = (k) => k * k * k * (k * (k * 6 - 15) + 10), out = (k) => 1 - (1 - k) ** 4, back = (k) => 1 + 2.4 * (k - 1) ** 3 + 1.4 * (k - 1) ** 2
+const p = (t, a, b, ease = smooth) => ease(clamp((t - a) / (b - a)))
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x) }
+const pics = {}
+const load = async (name) => { const i = new Image(); i.src = `shots/${name}.jpg`; await i.decode(); pics[name] = i }
+const names = [...Array.from({ length: 142 }, (_, i) => `cover-${n3(i)}`), ...Array.from({ length: 108 }, (_, i) => `flip-${n3(i)}`), ...Array.from({ length: 18 }, (_, i) => `slip-${n3(i)}`), ...Array.from({ length: 9 }, (_, i) => `search-${n3(i)}`), 'tap', 'story', 'tafsir', 'list-0', 'list-1', 'list-2', 'list-3', 'card-111-1', 'card-93-3', 'card-2-238']
+const last = new Map()
+const draw = (canvas, name, over, alpha = 0) => {
+  const key = name + over + alpha.toFixed(2); if (last.get(canvas) === key) return; last.set(canvas, key)
+  const g = canvas.getContext('2d'); g.globalAlpha = 1; g.drawImage(pics[name], 0, 0, canvas.width, canvas.height)
+  if (over && alpha > 0) { g.globalAlpha = alpha; g.drawImage(pics[over], 0, 0, canvas.width, canvas.height); g.globalAlpha = 1 }
+}
+const LENGTH = 34.7, CUTS = [9.65, 14.85, 22.65, 27.05] // a leaf of paper crosses the screen at each of these
+
+window.ready = (async () => {
+  await Promise.all(names.map(load))
+  // one long sheet: the first page, then the list, exactly as they follow each other on the site
+  const plane = $('plane'), add = (img, y) => { const i = img.cloneNode(); i.style.cssText = `position:absolute;left:0;top:${y}px;width:1080px`; plane.append(i); return i.decode() }
+  await Promise.all([add(pics['cover-141'], 0), ...[0, 1, 2, 3].map((i) => add(pics[`list-${i}`], 1810 + i * 3000))])
+  for (let i = 0; i < 9; i++) { const l = document.createElement('i'); l.style.transform = `translateZ(${-4 - i * 5}px)`; $('book').append(l) }
+  $('book').insertAdjacentHTML('beforeend', '<canvas id="pages" width="2049" height="1281" style="position:absolute;inset:0"></canvas>')
+  for (const c of ['card-93-3', 'card-2-238', 'card-111-1']) { const d = document.createElement('div'); d.className = 'card'; d.append(document.createElement('i'), pics[c]); $('cards').append(d) }
+  await Promise.all(['700 100px "Aref Ruqaa"', '400 50px "Aref Ruqaa"', '700 100px "Noto Nastaliq Urdu"', '700 50px Amiri'].map((f) => document.fonts.load(f, 'تبيان abc')))
+  await Promise.all(['paper-2', 'paper-3', 'cover-tall', 'plate-wide'].map(async (n) => { const i = new Image(); i.src = `../public/art/${n}.webp`; await i.decode() }))
+  frame(0); return LENGTH
+})()
+
+const words = [...document.querySelectorAll('.word')]
+const T = (el, css) => { el.style.transform = css }
+// The opening runs a little faster than it was first timed; everything after it moves up by TRIM.
+const TRIM = .8, JOIN = 4.9
+window.frame = (now) => {
+  const t = now < JOIN ? now : now + TRIM
+  const show = (id, a, b) => { const on = t >= a && t < b; $(id).style.visibility = on ? 'visible' : 'hidden'; return on }
+  // A: leather, light, and the cover opens
+  if (show('A', 0, 5.7)) {
+    draw($('cover'), `cover-${n3(clamp(Math.round((t - 1.05) * 38), 0, 141))}`)
+    T($('A').firstElementChild, `scale(${mix(1.55, 1, p(t, 0, 2.7))}) rotateZ(${mix(-3, 0, p(t, 0, 2.7))}deg)`)
+    T($('s1'), `translateX(${mix(-90, 90, p(t, .15, 1.7, (k) => k))}%)`)
+  }
+  // B: the page leans back and the whole list runs under the camera
+  if (show('B', 5.7, CUTS[0])) {
+    const lean = p(t, 5.7, 7.1), run = p(t, 6.1, 10.4, (k) => k * k * (3 - 2 * k))
+    $('plane').style.transformOrigin = `540px ${960 + run * 10600}px`
+    T($('plane'), `translate3d(0,${-run * 10600 + lean * 170}px,${-lean * 260}px) rotateX(${lean * 47}deg) rotateZ(${mix(0, -9, lean)}deg)`)
+    $('B').querySelector('.veil').style.opacity = lean
+  }
+  // C: the open book on a table, leaves turning, camera going round
+  if (show('C', CUTS[0], CUTS[1])) {
+    const k = clamp((t - 10) / 4.3), f = clamp(Math.floor(k * 108), 0, 107)
+    draw($('pages'), `flip-${n3(f)}`)
+    const go = p(t, 9.65, 14.9, (x) => x), near = p(t, 9.65, 11.3, out)
+    T($('book'), `translate3d(${mix(60, 0, go)}px,${mix(420, 250, near)}px,${mix(-1300, -420, near) - go * 230}px) rotateX(${mix(50, 26, go)}deg) rotateY(${mix(-10, 6, go)}deg) rotateZ(${mix(-58, -8, p(t, 9.65, 14.7))}deg)`)
+  }
+  // D: a tap on the ayah, its story, its tafsir
+  if (show('D', CUTS[1], CUTS[2])) {
+    const s = clamp((t - 16.95) * 28, 0, 17)
+    if (t < 16.95) draw($('screen'), 'tap'); else if (s < 17) draw($('screen'), `slip-${n3(Math.floor(s))}`)
+    else draw($('screen'), 'story', 'tafsir', p(t, 20.1, 20.5))
+    const rise = p(t, 14.85, 16.2, out), tap = p(t, 16.6, 16.95), zoom = p(t, 17.9, 19.3) * (1 - p(t, 20.9, 22.2) * .55), press = Math.sin(Math.PI * clamp((t - 16.6) / .3))
+    T($('phone'), `translate3d(0,${mix(1700, 330, rise) + zoom * 78}px,${-press * 40}px) rotateX(${mix(38, 5, rise) - zoom * 5}deg) rotateY(${mix(-34, -7, rise) + Math.sin(t * .9) * 4 * (1 - zoom)}deg) rotateZ(${mix(8, 0, rise)}deg) scale(${1 + zoom * .13})`)
+    const r = $('ripple'); r.style.left = '505px'; r.style.top = '516px'; r.style.opacity = t > 16.55 && t < 17.3 ? 1 - p(t, 16.75, 17.3) : 0; T(r, `scale(${mix(.1, 1.25, p(t, 16.55, 17.3, out))})`)
+  }
+  // E: the search box, then what it finds
+  if (show('E', CUTS[2], CUTS[3])) {
+    draw($('search'), `search-${n3(clamp(Math.floor((t - 23.35) / .17), 0, 8))}`)
+    const across = p(t, 24.95, 25.95), drift = p(t, 22.65, 27.2, (x) => x), z = mix(1.02, 1.12, drift) + across * .1
+    const fx = mix(1540, 505, across), fy = mix(800, 400, across)
+    T($('search'), `rotateX(${mix(14, 5, drift)}deg) rotateY(${mix(13, -9, p(t, 22.65, 26.6))}deg) scale(${z}) translate(${1024 - fx}px,${640 - fy + 210}px)`)
+  }
+  // F: the cards
+  if (show('F', CUTS[3], 31.3)) [...$('cards').children].forEach((c, i) => {
+    const k = p(t, 27.15 + i * .28, 28.35 + i * .28, out), fan = p(t, 28.5, 29.5), side = [-1, 1, 0][i], fl = Math.sin(t * 1.5 + i * 2)
+    T(c, `translate3d(${mix(side * 900, side * mix(60, 185, fan), k)}px,${mix(1900, 190 + (side ? 40 : 0) + fl * 9, k)}px,${side ? -160 : 90}px) rotateY(${mix(-400, side * -9 + fl * 2, k)}deg) rotateZ(${mix(side * 30, side * mix(3, 9, fan), k)}deg)`)
+  })
+  // the leaf that carries us from one scene to the next
+  let wipe = false
+  for (const c of CUTS) if (t > c - .42 && t < c + .5) {
+    wipe = true; const l = $('wipe').firstElementChild
+    if (t < c) { l.style.transformOrigin = 'right center'; T(l, `rotateY(${mix(112, 0, p(t, c - .42, c, (k) => k * k))}deg)`) } else { l.style.transformOrigin = 'left center'; T(l, `rotateY(${mix(0, -112, p(t, c, c + .5, (k) => 1 - (1 - k) ** 2))}deg)`) }
+  }
+  $('wipe').style.visibility = wipe ? 'visible' : 'hidden'
+  // the end: the cover closes over it all, and the name is written
+  if (show('end', 30.5, 99)) {
+    T($('board'), `rotateY(${mix(118, 0, p(t, 30.5, 31.6, (k) => 1 - (1 - k) ** 3))}deg)`)
+    const n = p(t, 31.4, 32.5, out); $('logo').style.opacity = p(t, 31.4, 32, (k) => k); T($('logo'), `scale(${mix(1.35, 1, n)})`); $('logo').style.filter = `blur(${mix(16, 0, n)}px)`
+    $('curl').firstElementChild.style.strokeDashoffset = 1 - p(t, 32.1, 33)
+    $('curl').style.visibility = t > 32.1 ? 'inherit' : 'hidden'
+    const l = p(t, 32.7, 33.5, back); $('link').style.opacity = p(t, 32.7, 33, (k) => k); T($('link'), `scale(${mix(.7, 1, l)})`)
+    $('free').style.opacity = p(t, 33.2, 33.8, (k) => k); T($('free'), `translateY(${mix(40, 0, p(t, 33.2, 33.9, out))}px)`)
+    T($('s2'), `translateX(${mix(-90, 90, p(t, 33.4, 35.2, (k) => k))}%)`)
+  }
+  // titles: each word comes up out of the paper
+  for (const w of words) {
+    const a = +w.dataset.in, b = +w.dataset.out; w.style.opacity = 1 - p(t, b - .3, b); T(w, `translateY(${-50 * p(t, b - .3, b)}px)`)
+    ;[...w.children].forEach((s, i) => { const k = p(t, a + i * .13, a + i * .13 + .6, out); s.style.opacity = k; s.style.filter = `blur(${(1 - k) * 12}px)`; T(s, `translateY(${(1 - k) * 80}px)`) })
+  }
+  // gold dust: bright on the leather, only a hint over paper
+  $('dust').style.opacity = t < 5 ? 1 - p(t, 2.2, 3.4) * .6 : t > 30.8 ? mix(.35, 1, p(t, 30.8, 32)) : .35
+  const g = $('dust').getContext('2d'); g.clearRect(0, 0, 1080, 1920)
+  for (let i = 0; i < 95; i++) {
+    const deep = rnd(i), x = (rnd(i + 200) * 1200 + Math.sin(now * .5 + i) * 50 + now * 16 * deep) % 1160 - 40, y = 1960 - ((rnd(i + 400) * 2000 + now * (28 + deep * 85)) % 2000), r = 1.5 + deep * 5.5
+    const f = g.createRadialGradient(x, y, 0, x, y, r * 2.4); f.addColorStop(0, `rgba(255,222,150,${.75 * (.4 + .6 * Math.abs(Math.sin(now * 1.4 + i * 3)))})`); f.addColorStop(1, 'rgba(255,205,120,0)')
+    g.fillStyle = f; g.fillRect(x - r * 3, y - r * 3, r * 6, r * 6)
+  }
+}
+</script></body></html>
