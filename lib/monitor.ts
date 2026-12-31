@@ -14,6 +14,7 @@ export const start = () => {
     transport: makeFetchTransport, stackParser: defaultStackParser,
     // Errors, and how long pages take. No names, no addresses, no recording of the screen.
     integrations: [breadcrumbsIntegration(), globalHandlersIntegration(), linkedErrorsIntegration(), dedupeIntegration(), httpContextIntegration(), eventFiltersIntegration(), browserTracingIntegration()],
+    dataCollection: { userInfo: false }, // on by default in this version: it stores the visitor's address and city
     tracesSampleRate: 0.5,
     ignoreErrors: [HARMLESS],
     allowUrls: [location.origin], // not errors from browser extensions
