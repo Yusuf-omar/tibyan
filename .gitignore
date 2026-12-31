@@ -12,3 +12,10 @@ AGENTS.md
 public/data
 data/quran.json
 data/stories.json
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
