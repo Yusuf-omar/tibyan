@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { range } from '@/lib/format'
+import { report } from '@/lib/report'
 import type { Surah, Topic } from '@/lib/types'
 
 /** The picture of each story is made beforehand by scripts/cards.mjs, so a phone only downloads it. */
@@ -21,7 +22,7 @@ export const Share = ({ surah, topic }: { surah: Surah; topic: Topic }) => {
   const link = () => `${location.origin}/${surah.n}/${topic.from}/`
   const canSend = file !== null && Boolean(navigator.canShare?.({ files: [file] }))
   const send = async () => {
-    try { await navigator.share({ files: [file!], text: link() }) } catch (e) { if ((e as Error).name !== 'AbortError') setState('ready') }
+    try { await navigator.share({ files: [file!], text: link() }) } catch (e) { if ((e as Error).name !== 'AbortError') report('sending the picture failed', { why: String(e) }) }
   }
   const copy = async () => {
     try { await navigator.clipboard.writeText(link()); setCopied(true) } catch { prompt('انسخ الرابط:', link()) }
@@ -34,7 +35,7 @@ export const Share = ({ surah, topic }: { surah: Surah; topic: Topic }) => {
       <button onClick={copy} aria-live="polite">{copied ? 'تم نسخ الرابط' : 'انسخ الرابط'}</button>
       <dialog ref={dialog} aria-label="صورة للمشاركة" onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
         <div className="picture">
-          {open && <img key={src} src={src} width={1080} height={1350} alt={`بطاقة ${surah.name}، ${range(topic.from, topic.from)}`} onLoad={() => setState('ready')} onError={() => setState('failed')} />}
+          {open && <img key={src} src={src} width={1080} height={1350} alt={`بطاقة ${surah.name}، ${range(topic.from, topic.from)}`} onLoad={() => setState('ready')} onError={() => { setState('failed'); report('share picture did not load', { src }) }} />}
           {state === 'loading' && <p role="status">لحظة، الصورة في الطريق...</p>}
           {state === 'failed' && <p role="alert">لم تصل الصورة. تأكد من اتصالك بالإنترنت، ثم أغلق وافتح مرة أخرى.</p>}
         </div>

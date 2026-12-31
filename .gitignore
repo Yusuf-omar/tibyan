@@ -23,3 +23,7 @@ data/stories.json
 # frames and videos made by promo/
 promo/shots
 promo/*.mp4
+
+# Playwright
+test-results
+playwright-report

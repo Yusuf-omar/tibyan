@@ -2,6 +2,7 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { arabic, range } from '@/lib/format'
 import { recall, type Place } from '@/lib/place'
+import { report } from '@/lib/report'
 import { search, type Index } from '@/lib/search'
 import type { SurahLink } from '@/lib/types'
 import { Curl, Name } from './Brand'
@@ -19,7 +20,7 @@ export const Home = ({ links }: { links: SurahLink[] }) => {
     if (asked.current) return
     asked.current = true; setFailed(false)
     fetch('/data/search.json').then((r) => { if (!r.ok) throw Error(String(r.status)); return r.json() }).then(setIndex)
-      .catch(() => { asked.current = false; setFailed(true) })
+      .catch((e) => { asked.current = false; setFailed(true); report('search text did not load', { why: String(e) }) })
   }
   const q = useDeferredValue(query.trim())
   const found = useMemo(() => search(q, links, index), [q, links, index])

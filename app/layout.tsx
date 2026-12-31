@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
+import { Monitor } from '@/components/Monitor'
 import './globals.css'
 
 // Cut down to the letters the site uses by scripts/fonts.py. Two are fetched first, the rest when needed.
@@ -21,7 +22,7 @@ export const viewport: Viewport = { themeColor: '#e2c99f' }
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl" className={`${quran.variable} ${amiri.variable} ${ruqaa.variable} ${nastaliq.variable}`}>
-      <body>{children}</body>
+      <body><Monitor />{children}</body>
     </html>
   )
 }

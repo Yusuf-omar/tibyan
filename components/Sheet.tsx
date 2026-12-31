@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { arabic, KIND, place, places, range } from '@/lib/format'
+import { report } from '@/lib/report'
 import type { Story, Surah, Topic } from '@/lib/types'
 import { Report } from './Brand'
 import { Share } from './Share'
@@ -26,7 +27,7 @@ const useTafsir = (n: number, wanted: boolean) => {
     fetch(`/data/tafsir/${n}.json`, { signal: stop.signal })
       .then((r) => { if (!r.ok) throw Error(String(r.status)); return r.json() })
       .then(setRows)
-      .catch(() => { if (!stop.signal.aborted) setFailed(true) })
+      .catch((e) => { if (!stop.signal.aborted) { setFailed(true); report('tafsir did not load', { surah: String(n), why: String(e) }) } })
     return () => stop.abort()
   }, [n, wanted, rows, attempt])
   return { rows, failed, retry: () => setAttempt((a) => a + 1) }

@@ -26,6 +26,11 @@ After the stories change, make their share pictures again: `npm run data -- --no
 
 `npm run build` writes the finished site to `out/`. It is plain files: no server, no database.
 
+## Testing and monitoring
+
+- **Playwright** acts as a visitor before a change is trusted: `npm run build`, then `npm test`. Use `npm run test:see` to watch it work. It covers a computer, an Android phone and an iPhone, and also runs on GitHub after every push.
+- **Sentry** reports what fails on real people's devices after publishing. It loads after the page, sends no personal data, and is off on your own machine. The setup is in `lib/monitor.ts`.
+
 ## How the text is protected
 
 `npm run data` compares two independent editions of the Quran, letter by letter and vowel sign by vowel sign, across 77,430 words. Any difference stops the build. The narrations are chosen by a fixed rule, written in `scripts/stories.mjs`; the full list, with what was left out and why, is in `data/review.md`. No specialist has reviewed the selection yet.

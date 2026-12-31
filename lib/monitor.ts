@@ -1,0 +1,32 @@
+import {
+  breadcrumbsIntegration, BrowserClient, browserTracingIntegration, dedupeIntegration, defaultStackParser, eventFiltersIntegration,
+  getCurrentScope, globalHandlersIntegration, httpContextIntegration, linkedErrorsIntegration, makeFetchTransport,
+} from '@sentry/browser'
+import { HARMLESS } from './report'
+
+/** Starts Sentry. Loaded on its own after the page is up, so it never delays reading. */
+export const start = () => {
+  const client = new BrowserClient({
+    // Not a secret: it can only send reports in, never read them.
+    dsn: 'https://08214981721f0ee5023033d7a67562ad@o4512613901991936.ingest.de.sentry.io/4512694507602000',
+    release: process.env.NEXT_PUBLIC_RELEASE,
+    environment: location.hostname === 'tibyan-mushaf.vercel.app' ? 'production' : 'preview',
+    transport: makeFetchTransport, stackParser: defaultStackParser,
+    // Errors, and how long pages take. No names, no addresses, no recording of the screen.
+    integrations: [breadcrumbsIntegration(), globalHandlersIntegration(), linkedErrorsIntegration(), dedupeIntegration(), httpContextIntegration(), eventFiltersIntegration(), browserTracingIntegration()],
+    tracesSampleRate: 0.5,
+    ignoreErrors: [HARMLESS],
+    allowUrls: [location.origin], // not errors from browser extensions
+  })
+  const scope = getCurrentScope()
+  scope.setClient(client); client.init()
+
+  const drain = () => {
+    for (const p of window.problems?.splice(0) ?? []) {
+      if (p.what) { const own = scope.clone(); own.setExtras(p.detail ?? {}); own.captureMessage(p.what, 'error') }
+      else scope.captureException(p.error)
+    }
+  }
+  drain(); addEventListener('problem', drain)
+  dispatchEvent(new Event('monitoring'))
+}
