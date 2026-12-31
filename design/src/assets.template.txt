@@ -57,6 +57,13 @@
     const icon = make(256, 256), g2 = icon.getContext('2d')
     g2.beginPath(); g2.roundRect(0, 0, 256, 256, 56); g2.clip(); g2.drawImage(leather(256, 256), 0, 0)
     g2.fillStyle = '#f8e8c4'; g2.textAlign = 'center'; g2.direction = 'rtl'; g2.font = '700 92px "Noto Nastaliq Urdu"'; g2.fillText('تبيان', 128, 158); await save('icon.png', icon)
+    // The picture shown when someone shares the link
+    const og = make(1200, 630), o = og.getContext('2d'); o.drawImage(sheet(7, 1200, 630), 0, 0)
+    const edge = make(1, 1); gilding(edge, 1160, 590, 56); o.drawImage(edge, 20, 20, 1160, 590)
+    const lines = make(1160, 590); await stamp(lines, 1160, 590, (svg) => border(svg, 56)); o.drawImage(lines, 20, 20)
+    await Promise.all(['40px "Amiri"', '700 40px "Aref Ruqaa"'].map((f) => document.fonts.load(f, 'تبيان')))
+    o.textAlign = 'center'; o.direction = 'rtl'; o.fillStyle = '#33241a'; o.font = '700 150px "Noto Nastaliq Urdu"'; o.fillText('تبيان', 600, 318)
+    o.fillStyle = '#92301d'; o.font = '700 50px "Aref Ruqaa"'; o.fillText('اعرف القصة التي نزلت فيها الآية، من مصدرها', 600, 470); await save('opengraph-image.png', og)
     document.title = 'done'
   }
   run().catch((e) => { document.title = 'failed ' + e.message })

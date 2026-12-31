@@ -9,6 +9,6 @@ createServer(async (req, res) => {
   const name = req.url.slice(1)
   if (req.method !== 'POST' || !/^[\w-]+\.(webp|png)$/.test(name)) return res.writeHead(404).end()
   const parts = []; for await (const p of req) parts.push(p)
-  // Next.js finds the tab icon by its place in app/
-  await writeFile(name === 'icon.png' ? new URL('../app/icon.png', import.meta.url) : new URL(name, dir), Buffer.concat(parts)); console.log(name); res.end()
+  // Next.js finds the tab icon and the link preview by their place in app/
+  await writeFile(['icon.png', 'opengraph-image.png'].includes(name) ? new URL(`../app/${name}`, import.meta.url) : new URL(name, dir), Buffer.concat(parts)); console.log(name); res.end()
 }).listen(4199, '127.0.0.1')

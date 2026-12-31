@@ -25,7 +25,7 @@ export default function About() {
       <p>نصوص الأحاديث من <a href="https://github.com/fawazahmed0/hadith-api">Hadith API</a>، وكتاب الواحدي من <a href="https://github.com/spa5k/tafsir_api">Tafsir API</a>.</p>
 
       <h2>التفسير</h2>
-      <p>«المختصر في تفسير القرآن الكريم»، من <a href="https://quranenc.com/ar/browse/arabic_mokhtasar">موسوعة القرآن الكريم QuranEnc.com</a>، بلا أي تعديل.</p>
+      <p>«المختصر في تفسير القرآن الكريم»، من <a href="https://quranenc.com/ar/browse/arabic_mokhtasar">موسوعة القرآن الكريم QuranEnc.com</a>، الإصدار 1.0.0، بلا أي تعديل.</p>
 
       <h2>الخطوط والشكل</h2>
       <p>الآيات بخط Amiri Quran، والعناوين بخط Aref Ruqaa، والاسم بخط Noto Nastaliq Urdu، وكلها برخصة SIL Open Font License المفتوحة. وألوان الصفحات من مصاحف مخطوطة قديمة، أقربها <a href="https://www.metmuseum.org/art/collection/search/447781">مصحف من القرن السابع الهجري</a> في متحف المتروبوليتان.</p>

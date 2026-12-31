@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { surah, ayah } = await params, n = Number(surah), a = Number(ayah), { name } = links[n - 1]
   const story = topicsOf(storiesOf(n)).find((t) => t.from === a)!.items[0]
   const title = `قصة نزول الآية ${arabic(a)} من ${name}`, description = story.matn.join(' ').slice(0, 180) + '...'
-  return { title, description, openGraph: { title, description, locale: 'ar', type: 'article' } }
+  return { title, description, openGraph: { title, description, locale: 'ar', type: 'article', images: ['/opengraph-image.png'] } }
 }
 
 export default async function Page({ params }: Props) {

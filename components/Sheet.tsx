@@ -76,7 +76,7 @@ export const Sheet = ({ open, cover, surah, topics, onShow, onTab, onList, onClo
             {tafsir.rows ? <p className="matn">{tafsir.rows[ayah - 1]}</p>
               : tafsir.failed ? <p className="matn">لم يصل التفسير. تأكد من اتصالك بالإنترنت. <button className="again" onClick={tafsir.retry}>حاول مرة أخرى</button></p>
               : <p className="matn" role="status">لحظة، نفتح التفسير...</p>}
-            {tafsir.rows && <p className="source">المختصر في تفسير القرآن الكريم، من <a href="https://quranenc.com/ar/browse/arabic_mokhtasar" target="_blank" rel="noreferrer">QuranEnc.com</a></p>}
+            {tafsir.rows && <p className="source">المختصر في تفسير القرآن الكريم، من <a href="https://quranenc.com/ar/browse/arabic_mokhtasar" target="_blank" rel="noreferrer">QuranEnc.com</a>، الإصدار 1.0.0</p>}
           </section>
         )}
         {tab !== 'list' && <Report at={`${surah.name}، الآية ${ayah}`} />}
