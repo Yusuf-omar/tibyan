@@ -2,6 +2,8 @@
 
 مصحف تقرأ فيه، وبجانب الآية القصة التي نزلت فيها وتفسيرها.
 
+**Live:** https://tibyan-mushaf.vercel.app
+
 A Quran reader shaped like an old manuscript. Tap an ayah to read the occasion of its revelation, quoted from Sahih al-Bukhari and Sahih Muslim, and its tafsir.
 
 - All 114 surahs, as a book with turning pages

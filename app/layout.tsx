@@ -7,11 +7,11 @@ const amiri = Amiri({ weight: ['400', '700'], subsets: ['arabic'], variable: '--
 const ruqaa = Aref_Ruqaa({ weight: ['400', '700'], subsets: ['arabic'], variable: '--ruqaa' })
 const nastaliq = Noto_Nastaliq_Urdu({ weight: '700', subsets: ['arabic'], variable: '--nastaliq' })
 
-// Vercel gives the site's own address while building; links in shared previews must be complete.
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL
+// The address people share. Change it here if the site moves to its own domain.
+const SITE = 'https://tibyan-mushaf.vercel.app'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(host ? `https://${host}` : 'http://localhost:3000'),
+  metadataBase: new URL(SITE),
   title: { default: 'تبيان', template: '%s - تبيان' },
   description: 'اقرأ القرآن الكريم، واعرف القصة التي نزلت فيها الآية من مصادرها.',
 }
