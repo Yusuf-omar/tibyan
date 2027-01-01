@@ -12,7 +12,7 @@ export const start = () => {
     release: process.env.NEXT_PUBLIC_RELEASE,
     environment: location.hostname === 'tibyan-mushaf.vercel.app' ? 'production' : 'preview',
     transport: makeFetchTransport, stackParser: defaultStackParser,
-    // Errors, and how long pages take. No names, no addresses, no recording of the screen.
+    // Errors, and how long pages take. No names, no IP addresses, no recording of the screen. Sentry still guesses the city: app/about says so.
     integrations: [breadcrumbsIntegration(), globalHandlersIntegration(), linkedErrorsIntegration(), dedupeIntegration(), httpContextIntegration(), eventFiltersIntegration(), browserTracingIntegration()],
     dataCollection: { userInfo: false }, // on by default in this version: it stores the visitor's address and city
     tracesSampleRate: 0.5,

@@ -29,7 +29,7 @@ After the stories change, make their share pictures again: `npm run data -- --no
 ## Testing and monitoring
 
 - **Playwright** acts as a visitor before a change is trusted: `npm run build`, then `npm test`. Use `npm run test:see` to watch it work. It covers a computer, an Android phone and an iPhone, and also runs on GitHub after every push.
-- **Sentry** reports what fails on real people's devices after publishing. It loads after the page, sends no personal data, and is off on your own machine. The setup is in `lib/monitor.ts`.
+- **Sentry** reports what fails on real people's devices after publishing. It loads after the page, sends no names or IP addresses (Sentry does guess the city), and is off on your own machine. The setup is in `lib/monitor.ts`.
 
 ## How the text is protected
 
