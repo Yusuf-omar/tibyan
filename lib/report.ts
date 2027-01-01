@@ -5,8 +5,8 @@
 export type Problem = { error?: unknown; what?: string; detail?: Record<string, string> }
 declare global { interface Window { problems?: Problem[] } }
 
-/** Chrome says this when someone leaves a page before its fade has finished. Nothing is wrong. */
-export const HARMLESS = /ViewTransition|Transition was (?:aborted|skipped)/
+/** Browsers say this, each in its own words, when someone leaves a page before its fade has finished. Nothing is wrong. */
+export const HARMLESS = /view ?transition|transition was (?:aborted|skipped)/i
 
 export const report = (what: string, detail: Record<string, string> = {}) => {
   if (!navigator.onLine) return // nothing is broken, the phone is just offline

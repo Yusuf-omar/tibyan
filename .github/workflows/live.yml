@@ -1,12 +1,12 @@
 name: Test the published site
-# Vercel tells GitHub when a new version is live; the robot then visits the real address.
+# Vercel marks the commit with a green "Vercel" status when it is live; the robot then visits the real address.
 on:
-  deployment_status:
+  status:
   workflow_dispatch:
 
 jobs:
   live:
-    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment_status.environment == 'Production')
+    if: github.event_name == 'workflow_dispatch' || (github.event.context == 'Vercel' && github.event.state == 'success' && github.event.branches[0].name == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

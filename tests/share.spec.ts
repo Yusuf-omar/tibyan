@@ -1,4 +1,5 @@
 import { statSync } from 'node:fs'
+import { HARMLESS } from '../lib/report'
 import { expect, ready, slip, test } from './base'
 
 test('the share picture appears and saves whole', async ({ page }) => {
@@ -38,4 +39,9 @@ test('nothing on the page comes from another company', async ({ page, baseURL })
   page.on('request', (r) => { const u = new URL(r.url()); if (u.protocol.startsWith('http') && u.origin !== new URL(baseURL!).origin) outside.add(u.origin) })
   await page.goto('/24/11/'); await ready(page); await page.waitForLoadState('networkidle')
   expect([...outside].filter((o) => !o.includes('sentry.io'))).toEqual([]) // Sentry reports, on the published site only
+})
+
+test('page-fade messages are not reported as errors, real ones are', () => {
+  for (const noise of ['Transition was aborted because of invalid state. ViewTransition opt-in disabled', 'AbortError: Skipping view transition because skipTransition() was called.', 'Transition was skipped']) expect(noise).toMatch(HARMLESS)
+  for (const real of ["undefined is not an object (evaluating 'a.ayat')", 'Failed to fetch', 'share picture did not load']) expect(real).not.toMatch(HARMLESS)
 })
