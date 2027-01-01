@@ -14,6 +14,7 @@ export const test = plain.extend<{ page: Page }>({
   page: async ({ page }, use) => {
     const thrown: string[] = []
     page.on('pageerror', (e) => { if (!HARMLESS.test(e.message)) thrown.push(e.message) })
+    await page.route(/sentry\.io/, (r) => r.abort()) // we break things on purpose: no false alarms
     await use(page)
     expect(thrown, 'the page threw an error').toEqual([])
   },

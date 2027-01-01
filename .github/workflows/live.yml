@@ -1,0 +1,23 @@
+name: Test the published site
+# Vercel tells GitHub when a new version is live; the robot then visits the real address.
+on:
+  deployment_status:
+  workflow_dispatch:
+
+jobs:
+  live:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment_status.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run data
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npx playwright test --grep-invert "all 114 surahs show"
+        env: { LIVE: https://tibyan-mushaf.vercel.app }
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: live-report, path: playwright-report, retention-days: 14 }
